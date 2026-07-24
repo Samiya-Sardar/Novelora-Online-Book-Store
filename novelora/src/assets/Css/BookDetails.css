@@ -1,0 +1,1163 @@
+
+
+.main-content{
+
+    background:#F8F6FD;
+
+    min-height:100vh;
+
+}
+
+.container-fluid{
+
+    padding-left:30px;
+
+    padding-right:30px;
+
+}
+
+
+
+.breadcrumb{
+
+    margin-bottom:25px;
+
+    background:transparent;
+
+}
+
+.breadcrumb-item{
+
+    font-size:15px;
+
+    color:#8A7DAE;
+
+}
+
+.breadcrumb-item a{
+
+    color:#8A7DAE;
+
+    text-decoration:none;
+
+}
+
+.breadcrumb-item.active{
+
+    color:#5B4789;
+
+    font-weight:600;
+
+}
+
+.breadcrumb-item+.breadcrumb-item::before{
+
+    color:#B9AEDB;
+
+}
+
+
+/*==========================================
+            LEFT BOOK CARD
+==========================================*/
+
+.book-preview-card{
+
+    background:#FFFFFF;
+
+    border:1px solid #ECE5FA;
+
+    border-radius:22px;
+
+    padding:22px;
+
+    box-shadow:0 10px 25px rgba(143,121,217,.08);
+
+    transition:.35s;
+
+}
+
+.book-preview-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 20px 40px rgba(143,121,217,.15);
+
+}
+
+
+/*==========================================
+            BOOK COVER
+==========================================*/
+
+.book-cover{
+
+    background:#FAF8FF;
+
+    border-radius:18px;
+
+    padding:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.book-cover img{
+
+    width:100%;
+
+    max-width:220px;
+
+    height:330px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.15);
+
+    transition:.35s;
+
+}
+
+.book-preview-card:hover .book-cover img{
+
+    transform:scale(1.04);
+
+}
+
+
+/*==========================================
+            PRICE BOX
+==========================================*/
+
+.price-card{
+
+    background:#F6F2FE;
+
+    border:2px solid #DDD1FA;
+
+    border-radius:14px;
+
+    text-align:center;
+
+    padding:14px;
+
+    font-size:26px;
+
+    font-weight:700;
+
+    color:#6E57CF;
+
+    margin-bottom:18px;
+
+}
+
+
+/*==========================================
+            BUTTONS
+==========================================*/
+
+.add-cart-btn{
+
+    background:linear-gradient(135deg,#8F79D9,#7357D1);
+
+    color:white;
+
+    border:none;
+
+    border-radius:14px;
+
+    padding:13px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.add-cart-btn:hover{
+
+    color:white;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 30px rgba(143,121,217,.28);
+
+}
+
+.wishlist-btn{
+
+    background:#F5F1FE;
+
+    color:#7357D1;
+
+    border:2px solid #DDD1FA;
+
+    border-radius:14px;
+
+    padding:13px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.wishlist-btn:hover{
+
+    background:#8F79D9;
+
+    color:white;
+
+}
+
+.review-btn{
+
+    background:#FFFFFF;
+
+    border:2px solid #DDD1FA;
+
+    color:#7357D1;
+
+    border-radius:14px;
+
+    padding:13px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+}
+
+.review-btn:hover{
+
+    background:#EEE8FD;
+
+}
+
+
+/*==========================================
+            BUTTON ICONS
+==========================================*/
+
+.add-cart-btn i,
+
+.wishlist-btn i,
+
+.review-btn i{
+
+    margin-right:8px;
+
+}
+/*==========================================
+        RIGHT DETAILS CARD
+==========================================*/
+
+.book-detail-card{
+
+    background:#FFFFFF;
+
+    border:1px solid #ECE5FA;
+
+    border-radius:24px;
+
+    padding:35px;
+
+    box-shadow:0 12px 30px rgba(143,121,217,.08);
+
+    transition:.35s;
+
+}
+
+.book-detail-card:hover{
+
+    box-shadow:0 20px 45px rgba(143,121,217,.15);
+
+}
+
+
+/*==========================================
+        BOOK ID
+==========================================*/
+
+.book-id{
+
+    color:#8F79D9;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+}
+
+
+/*==========================================
+        BOOK TITLE
+==========================================*/
+
+.book-title{
+
+    font-size:52px;
+
+    font-weight:700;
+
+    color:#46366E;
+
+    margin:10px 0;
+
+}
+
+
+/*==========================================
+        AUTHOR
+==========================================*/
+
+.author-name{
+
+    color:#7B6A9F;
+
+    font-size:22px;
+
+    font-weight:500;
+
+}
+
+.author-name i{
+
+    color:#8F79D9;
+
+    margin-left:6px;
+
+}
+
+
+/*==========================================
+        SHARE BUTTON
+==========================================*/
+
+.share-btn{
+
+    border:2px solid #DDD1FA;
+
+    background:#FAF8FF;
+
+    color:#7357D1;
+
+    border-radius:14px;
+
+    padding:12px 22px;
+
+    transition:.35s;
+
+    font-weight:600;
+
+}
+
+.share-btn:hover{
+
+    background:#8F79D9;
+
+    color:white;
+
+}
+
+
+/*==========================================
+        RATING SECTION
+==========================================*/
+
+.rating-section{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.rating-section h2{
+
+    font-size:38px;
+
+    color:#46366E;
+
+    font-weight:700;
+
+    margin:0;
+
+}
+
+.rating-section span{
+
+    color:#8A7DAE;
+
+    font-size:15px;
+
+}
+
+
+/*==========================================
+        STARS
+==========================================*/
+
+.stars{
+
+    display:flex;
+
+    gap:4px;
+
+}
+
+.stars i{
+
+    color:#FDBA3B;
+
+    font-size:20px;
+
+}
+
+
+/*==========================================
+        AWARD
+==========================================*/
+
+.award-section{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+.award-badge{
+
+    background:#EEE8FD;
+
+    color:#7357D1;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.award-text{
+
+    color:#6C6484;
+
+    font-size:15px;
+
+}
+
+
+/*==========================================
+        DESCRIPTION
+==========================================*/
+
+.description{
+
+    margin-top:25px;
+
+}
+
+.description p{
+
+    color:#61597C;
+
+    font-size:17px;
+
+    line-height:1.9;
+
+    margin-bottom:18px;
+
+}
+
+
+/*==========================================
+        SHOW MORE
+==========================================*/
+
+.show-more{
+
+    color:#8F79D9;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.show-more:hover{
+
+    color:#7357D1;
+
+}
+
+.show-more i{
+
+    margin-left:6px;
+
+}
+/*==========================================
+            GENRE SECTION
+==========================================*/
+
+.genre-section{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-top:35px;
+
+}
+
+.genre-section strong{
+
+    color:#4B3D73;
+
+    margin-right:5px;
+
+}
+
+.genre-chip{
+
+    background:#F3EEFD;
+
+    color:#7357D1;
+
+    border:1px solid #DDD1FA;
+
+    border-radius:30px;
+
+    padding:8px 18px;
+
+    font-size:14px;
+
+    font-weight:500;
+
+    transition:.3s;
+
+}
+
+.genre-chip:hover{
+
+    background:#8F79D9;
+
+    color:white;
+
+    transform:translateY(-2px);
+
+}
+
+.more-link{
+
+    color:#8F79D9;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.more-link:hover{
+
+    color:#6C4FD8;
+
+}
+
+
+/*==========================================
+        SIMILAR BOOKS
+==========================================*/
+
+.similar-books{
+
+    margin-top:45px;
+
+}
+
+.similar-books h4{
+
+    color:#46366E;
+
+    font-size:28px;
+
+    font-weight:700;
+
+}
+
+.similar-books a{
+
+    color:#8F79D9;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.similar-books a:hover{
+
+    color:#6C4FD8;
+
+}
+
+
+/*==========================================
+        SIMILAR BOOK CARD
+==========================================*/
+
+.similar-book-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:18px;
+
+    border:1px solid #ECE5FA;
+
+    text-align:center;
+
+    transition:.35s;
+
+    height:100%;
+
+    box-shadow:0 10px 20px rgba(143,121,217,.08);
+
+}
+
+.similar-book-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 40px rgba(143,121,217,.15);
+
+}
+
+
+/*==========================================
+        BOOK IMAGE
+==========================================*/
+
+.similar-book-card img{
+
+    width:100%;
+
+    height:240px;
+
+    object-fit:cover;
+
+    border-radius:14px;
+
+    margin-bottom:18px;
+
+    transition:.35s;
+
+}
+
+.similar-book-card:hover img{
+
+    transform:scale(1.04);
+
+}
+
+
+/*==========================================
+        BOOK TITLE
+==========================================*/
+
+.similar-book-card h6{
+
+    font-size:18px;
+
+    font-weight:600;
+
+    color:#46366E;
+
+    min-height:50px;
+
+}
+
+.similar-book-card small{
+
+    color:#8A7DAE;
+
+    display:block;
+
+    margin-bottom:15px;
+
+}
+
+
+/*==========================================
+        RATING
+==========================================*/
+
+.book-rating{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:4px;
+
+}
+
+.book-rating i{
+
+    color:#FDBA3B;
+
+    font-size:14px;
+
+}
+
+.book-rating span{
+
+    color:#46366E;
+
+    font-weight:600;
+
+    margin-left:6px;
+
+}
+
+
+/*==========================================
+        PREMIUM EFFECT
+==========================================*/
+
+.similar-book-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:100%;
+
+    height:4px;
+
+    background:linear-gradient(90deg,#8F79D9,#C7B5F7);
+
+    opacity:0;
+
+    transition:.35s;
+
+}
+
+.similar-book-card{
+
+    position:relative;
+
+}
+
+.similar-book-card:hover::before{
+
+    opacity:1;
+
+}
+
+.similar-book-card:hover h6{
+
+    color:#7357D1;
+
+}
+/*==========================================
+        RESPONSIVE DESIGN
+==========================================*/
+
+@media(max-width:1200px){
+
+.book-title{
+
+    font-size:42px;
+
+}
+
+.book-cover img{
+
+    height:300px;
+
+}
+
+.similar-book-card img{
+
+    height:220px;
+
+}
+
+}
+
+@media(max-width:992px){
+
+.book-preview-card{
+
+    margin-bottom:30px;
+
+}
+
+.book-title{
+
+    font-size:36px;
+
+}
+
+.rating-section{
+
+    gap:12px;
+
+}
+
+.genre-section{
+
+    gap:10px;
+
+}
+
+.similar-book-card{
+
+    margin-bottom:20px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.book-detail-card{
+
+    padding:25px;
+
+}
+
+.book-title{
+
+    font-size:30px;
+
+}
+
+.author-name{
+
+    font-size:18px;
+
+}
+
+.rating-section{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+.genre-chip{
+
+    padding:7px 14px;
+
+}
+
+.book-cover img{
+
+    height:270px;
+
+}
+
+.share-btn{
+
+    margin-top:20px;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.container-fluid{
+
+    padding-left:18px;
+
+    padding-right:18px;
+
+}
+
+.book-preview-card{
+
+    padding:18px;
+
+}
+
+.book-detail-card{
+
+    padding:20px;
+
+}
+
+.book-title{
+
+    font-size:26px;
+
+}
+
+.description p{
+
+    font-size:15px;
+
+    line-height:1.8;
+
+}
+
+.similar-books h4{
+
+    font-size:24px;
+
+}
+
+.similar-book-card{
+
+    padding:15px;
+
+}
+
+.similar-book-card img{
+
+    height:210px;
+
+}
+
+}
+
+
+/*==========================================
+        FADE ANIMATION
+==========================================*/
+
+.book-preview-card,
+.book-detail-card,
+.similar-book-card{
+
+    animation:fadeUp .5s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/*==========================================
+        BUTTON ANIMATION
+==========================================*/
+
+.add-cart-btn,
+.wishlist-btn,
+.review-btn,
+.share-btn{
+
+    transition:.35s ease;
+
+}
+
+.add-cart-btn:hover,
+.wishlist-btn:hover,
+.review-btn:hover,
+.share-btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+/*==========================================
+        CUSTOM SCROLLBAR
+==========================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+    height:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#F8F6FD;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#CDBAF7;
+
+    border-radius:30px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#A88BEF;
+
+}
+
+
+/*==========================================
+        GLASS EFFECT
+==========================================*/
+
+.book-preview-card,
+.book-detail-card,
+.similar-book-card{
+
+    backdrop-filter:blur(10px);
+
+}
+
+
+/*==========================================
+        IMAGE HOVER
+==========================================*/
+
+.book-cover img,
+.similar-book-card img{
+
+    transition:.35s;
+
+}
+
+.book-cover:hover img,
+
+.similar-book-card:hover img{
+
+    transform:scale(1.05);
+
+}
+
+
+/*==========================================
+        LINKS
+==========================================*/
+
+a{
+
+    transition:.3s;
+
+}
+
+a:hover{
+
+    text-decoration:none;
+
+}
+
+
+/*==========================================
+        SOFT SHADOWS
+==========================================*/
+
+.book-preview-card,
+.book-detail-card,
+.similar-book-card{
+
+    box-shadow:
+        0 10px 30px rgba(143,121,217,.08);
+
+}
+
+.book-preview-card:hover,
+.book-detail-card:hover,
+.similar-book-card:hover{
+
+    box-shadow:
+        0 20px 45px rgba(143,121,217,.18);
+
+}
+
+
+/*==========================================
+        PREMIUM BORDER GLOW
+==========================================*/
+
+.book-preview-card:hover,
+.book-detail-card:hover{
+
+    border-color:#CBB7F8;
+
+}
+
+.genre-chip:hover{
+
+    box-shadow:0 8px 18px rgba(143,121,217,.18);
+
+}
+
+.add-cart-btn:hover{
+
+    background:linear-gradient(135deg,#7A63D0,#6248C8);
+
+}
+
+.wishlist-btn:hover{
+
+    border-color:#8F79D9;
+
+}
+
+.review-btn:hover{
+
+    border-color:#8F79D9;
+
+}
+
+
+/*==========================================
+        END
+==========================================*/

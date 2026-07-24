@@ -1,0 +1,639 @@
+/*==========================================
+        PAGE HEADER
+==========================================*/
+
+.page-header{
+
+    background:#F8F6FD;
+
+    padding:25px 30px;
+
+    border-radius:18px;
+
+    margin-bottom:25px;
+
+    border:1px solid #ECE5FA;
+
+}
+
+.page-header h2{
+
+    color:var(--text);
+
+    font-size:34px;
+
+    font-weight:700;
+
+    margin-bottom:6px;
+
+}
+
+.page-header p{
+
+    color:var(--text-light);
+
+    margin:0;
+
+}
+
+
+/*==========================================
+        ADD USER BUTTON
+==========================================*/
+
+.add-user-btn{
+
+    background:#8F79D9;
+
+    border:none;
+
+    color:white;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+    box-shadow:0 10px 25px rgba(143,121,217,.18);
+
+}
+
+.add-user-btn:hover{
+
+    background:#7A63D0;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 15px 30px rgba(143,121,217,.25);
+
+}
+
+
+/*==========================================
+        TOOLBAR
+==========================================*/
+
+.user-toolbar{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:22px;
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:25px;
+
+}
+
+
+/*==========================================
+        SELECT
+==========================================*/
+
+.user-toolbar .form-select{
+
+    height:50px;
+
+    border-radius:12px;
+
+    border:1px solid var(--border);
+
+    color:var(--text);
+
+    box-shadow:none;
+
+}
+
+.user-toolbar .form-select:focus{
+
+    border-color:#CDBAF7;
+
+    box-shadow:0 0 0 .2rem rgba(143,121,217,.12);
+
+}
+
+
+/*==========================================
+        SEARCH
+==========================================*/
+
+.user-toolbar .input-group{
+
+    height:50px;
+
+}
+
+.user-toolbar .form-control{
+
+    border-radius:12px 0 0 12px;
+
+    border:1px solid var(--border);
+
+    box-shadow:none;
+
+}
+
+.user-toolbar .form-control:focus{
+
+    border-color:#CDBAF7;
+
+    box-shadow:none;
+
+}
+
+.user-toolbar .input-group-text{
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-left:none;
+
+    border-radius:0 12px 12px 0;
+
+    color:var(--primary);
+
+}
+
+
+/*==========================================
+        USER TABLE
+==========================================*/
+
+.user-table{
+
+    background:white;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+
+}
+
+.user-table thead{
+
+    background:#F8F6FD;
+
+}
+
+.user-table thead th{
+
+    border:none;
+
+    color:#6F6885;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    padding:18px;
+
+}
+
+.user-table tbody td{
+
+    border-top:1px solid #F3F0FA;
+
+    padding:18px;
+
+    vertical-align:middle;
+
+    color:var(--text);
+
+    font-size:15px;
+
+}
+
+.user-table tbody tr{
+
+    transition:.3s;
+
+}
+
+.user-table tbody tr:hover{
+
+    background:#FBFAFE;
+
+}
+
+
+/*==========================================
+        PASSWORD COLUMN
+==========================================*/
+
+.user-table td:nth-child(5){
+
+    letter-spacing:3px;
+
+    font-weight:600;
+
+}
+/*==========================================
+        ROLE BADGES
+==========================================*/
+
+.badge{
+
+    padding:8px 16px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    font-weight:500;
+
+}
+
+.bg-primary-subtle{
+
+    background:#EEE8FD !important;
+
+    color:#7A63D0 !important;
+
+}
+
+.bg-success-subtle{
+
+    background:#E6F8EC !important;
+
+    color:#2F9E5B !important;
+
+}
+
+.bg-warning-subtle{
+
+    background:#FFF5D9 !important;
+
+    color:#C58A00 !important;
+
+}
+
+
+/*==========================================
+        ACTION BUTTONS
+==========================================*/
+
+.user-table .btn{
+
+    width:38px;
+
+    height:38px;
+
+    border-radius:10px;
+
+    border:none;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:.3s;
+
+}
+
+.user-table .btn-light{
+
+    background:#F7F4FE;
+
+}
+
+.user-table .btn-light i{
+
+    font-size:15px;
+
+}
+
+.user-table .btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.user-table .btn:first-child{
+
+    color:#8F79D9;
+
+}
+
+.user-table .btn:first-child:hover{
+
+    background:#8F79D9;
+
+    color:white;
+
+    box-shadow:0 10px 20px rgba(143,121,217,.25);
+
+}
+
+.user-table .btn.text-danger:hover{
+
+    background:#F85C72;
+
+    color:white !important;
+
+    box-shadow:0 10px 20px rgba(248,92,114,.25);
+
+}
+
+
+/*==========================================
+        PAGINATION
+==========================================*/
+
+.pagination{
+
+    gap:8px;
+
+}
+
+.page-item .page-link{
+
+    width:42px;
+
+    height:42px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:12px;
+
+    border:1px solid var(--border);
+
+    color:var(--text);
+
+    background:white;
+
+    transition:.3s;
+
+}
+
+.page-item.active .page-link{
+
+    background:#8F79D9;
+
+    border-color:#8F79D9;
+
+    color:white;
+
+}
+
+.page-item .page-link:hover{
+
+    background:#F3EEFD;
+
+    color:#8F79D9;
+
+}
+
+.page-item.active .page-link:hover{
+
+    background:#7A63D0;
+
+    color:white;
+
+}
+
+
+/*==========================================
+        TABLE FOOTER
+==========================================*/
+
+.table-footer{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:25px;
+
+}
+
+.table-footer small{
+
+    color:var(--text-light);
+
+}
+
+
+/*==========================================
+        HOVER EFFECTS
+==========================================*/
+
+.page-header,
+.user-toolbar,
+.user-table{
+
+    transition:.35s;
+
+}
+
+.page-header:hover,
+
+.user-toolbar:hover,
+
+.user-table:hover{
+
+    box-shadow:0 16px 40px rgba(143,121,217,.12);
+
+}
+
+
+/*==========================================
+        SCROLLBAR
+==========================================*/
+
+.table-responsive::-webkit-scrollbar{
+
+    height:8px;
+
+}
+
+.table-responsive::-webkit-scrollbar-thumb{
+
+    background:#CDBAF7;
+
+    border-radius:20px;
+
+}
+
+.table-responsive::-webkit-scrollbar-track{
+
+    background:#F7F4FE;
+
+}
+
+
+/*==========================================
+        RESPONSIVE
+==========================================*/
+
+@media(max-width:992px){
+
+.page-header{
+
+    flex-direction:column;
+
+    align-items:flex-start !important;
+
+    gap:20px;
+
+}
+
+.add-user-btn{
+
+    width:100%;
+
+}
+
+.user-toolbar .row{
+
+    gap:15px;
+
+}
+
+.pagination{
+
+    justify-content:center;
+
+    margin-top:20px;
+
+}
+
+.table-footer{
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.user-table{
+
+    min-width:1100px;
+
+}
+
+.page-header h2{
+
+    font-size:28px;
+
+}
+
+.page-header{
+
+    padding:20px;
+
+}
+
+.user-toolbar{
+
+    padding:18px;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.page-header h2{
+
+    font-size:24px;
+
+}
+
+.page-header p{
+
+    font-size:14px;
+
+}
+
+.add-user-btn{
+
+    font-size:15px;
+
+}
+
+.user-toolbar{
+
+    padding:15px;
+
+}
+
+}
+
+
+/*==========================================
+        ANIMATIONS
+==========================================*/
+
+.page-header,
+
+.user-toolbar,
+
+.user-table{
+
+    animation:fadeUp .5s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/*==========================================
+        GLASS HOVER
+==========================================*/
+
+.user-table tbody tr:hover{
+
+    background:#FCFBFF;
+
+}
+
+.user-table tbody tr:hover td{
+
+    color:#4E3F7C;
+
+}
+
+
+/*==========================================
+        END
+==========================================*/

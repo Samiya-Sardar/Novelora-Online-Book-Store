@@ -1,0 +1,305 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+} */
+
+body{
+    background:#FCFBF8;
+    margin:0;
+    
+}
+
+/* Main Card */
+
+.register-container{
+    width:1000px;
+    height:700px;
+    background:#FFFFFF;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.4);
+}
+
+/* ===========================
+        LEFT PANEL
+=========================== */
+
+.left-panel{
+    background:#F7F2FF;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.left-content{
+    text-align:center;
+}
+
+.logo-icon{
+    font-size:80px;
+    color:#8F79D9;
+    margin-bottom:20px;
+}
+
+.left-content h1{
+    color:#8F79D9;
+    font-size:65px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.left-content p{
+    color:#fff;
+    font-size:18px;
+    margin-top:10px;
+}
+
+/* ===========================
+        RIGHT PANEL
+=========================== */
+
+.register-box{
+    background:#FFFFFF;
+    height:700px;
+    overflow-y:auto;
+    padding:45px;
+}
+
+/* Custom Scrollbar */
+
+.register-box::-webkit-scrollbar{
+    width:6px;
+}
+
+.register-box::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.register-box::-webkit-scrollbar-thumb{
+    background:#8F79D9;
+    border-radius:10px;
+}
+
+/* Logo */
+
+.book-icon{
+    font-size:45px;
+    color:#8F79D9;
+    margin-bottom:10px;
+}
+
+/* Heading */
+
+.register-box h2{
+    color:#3A3450;
+    font-size:40px;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+.register-box p{
+    color:#6E6883;
+    margin-bottom:30px;
+}
+
+/* Labels */
+
+.form-label{
+    color:#3A3450;
+    font-weight:500;
+    margin-bottom:8px;
+}
+
+/* Input Groups */
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group-text{
+    background:#F7F2FF;
+    color:#8F79D9;
+    border:1px solid #E7DDF7;
+}
+
+.form-control{
+    background:#F7F2FF;
+    border:1px solid #E7DDF7;
+    color:#3A3450;
+    height:50px;
+}
+
+.form-control::placeholder{
+    color:#9A93B5;
+}
+
+.form-control:focus{
+    background:#F7F2FF;
+    color:#3A3450;
+    border-color:#8F79D9;
+    box-shadow:none;
+}
+
+.input-group:focus-within .input-group-text{
+    border-color:#8F79D9;
+}
+
+/* Register Button */
+
+.register-btn{
+    width:100%;
+    height:52px;
+    background:#8F79D9;
+    color:white;
+    font-size:20px;
+    font-weight:600;
+    border:none;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.register-btn:hover{
+    background:#7B68C7;
+}
+
+/* Bottom Text */
+
+.bottom-text{
+    text-align:center;
+    margin-top:25px;
+    color:#3A3450;
+}
+
+.bottom-text a{
+    color:#8F79D9;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.bottom-text a:hover{
+    color:#3A3450;
+}
+
+/* ===========================
+      RESPONSIVE
+=========================== */
+
+@media(max-width:992px){
+
+    .register-container{
+        width:95%;
+        height:auto;
+    }
+
+    .left-panel{
+        display:none !important;
+    }
+
+    .register-box{
+        height:auto;
+        overflow:visible;
+        padding:35px;
+    }
+
+    body{
+        overflow:auto;
+        padding:20px 0;
+    }
+
+}
+
+/* ===== Enchanted Pastel Theme ===== */
+
+body{
+    background:#FCFBF8 !important;
+}
+
+.register-container{
+    background:#FFFFFF !important;
+    border:1px solid #E7DDF7;
+    box-shadow:0 15px 40px rgba(143,121,217,.12);
+}
+
+.left-panel{
+    background:linear-gradient(180deg,#CDBEF1,#B8A4E3) !important;
+}
+
+.logo-icon,
+.left-content h1{
+    color:white !important;
+}
+
+.left-content p{
+    color:#F8F6FF !important;
+}
+
+.register-box{
+    background:#FFFFFF !important;
+}
+
+.book-icon{
+    color:#8F79D9 !important;
+}
+
+.register-box h2{
+    color:#3A3450 !important;
+}
+
+.register-box p{
+    color:#6E6883 !important;
+}
+
+.form-label{
+    color:#3A3450 !important;
+}
+
+.input-group-text{
+    background:#F7F2FF !important;
+    border:1px solid #E7DDF7 !important;
+    color:#8F79D9 !important;
+}
+
+.form-control{
+    background:#FCFBFF !important;
+    border:1px solid #E7DDF7 !important;
+    color:#3A3450 !important;
+}
+
+.form-control:focus{
+    background:#FFFFFF !important;
+    border-color:#CBB8F0 !important;
+    box-shadow:0 0 0 4px rgba(143,121,217,.12) !important;
+}
+
+.input-group:focus-within .input-group-text{
+    border-color:#CBB8F0 !important;
+}
+
+.register-btn{
+    background:#8F79D9 !important;
+    color:white !important;
+    box-shadow:0 8px 20px rgba(143,121,217,.18);
+}
+
+.register-btn:hover{
+    background:#7B68C7 !important;
+    transform:translateY(-2px);
+    box-shadow:0 12px 28px rgba(143,121,217,.22);
+}
+
+.bottom-text{
+    color:#6E6883 !important;
+}
+
+.bottom-text a{
+    color:#8F79D9 !important;
+}
+
+.bottom-text a:hover{
+    color:#6A57B8 !important;
+}
