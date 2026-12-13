@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.novelora.NoveloraAPI.dto.LoginUser;
 import com.novelora.NoveloraAPI.service.LoginUserService;
 @RestController
-@CrossOrigin(origins="http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "https://novelora.sardarsamiya.com"})
 public class LoginUserController {
 	@Autowired
 	private LoginUserService loginUserService;

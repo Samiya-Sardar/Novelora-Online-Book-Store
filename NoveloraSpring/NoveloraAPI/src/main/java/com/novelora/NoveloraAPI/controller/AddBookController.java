@@ -10,7 +10,7 @@ import com.novelora.NoveloraAPI.dto.AddBookDTO;
 import com.novelora.NoveloraAPI.service.AddBookService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "https://novelora.sardarsamiya.com"})
 public class AddBookController {
 
     @Autowired

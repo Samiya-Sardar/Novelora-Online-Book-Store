@@ -11,7 +11,7 @@ import com.novelora.NoveloraAPI.entity.Users;
 import com.novelora.NoveloraAPI.service.ViewUserService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "https://novelora.sardarsamiya.com"})
 public class ViewUserController {
 
     @Autowired

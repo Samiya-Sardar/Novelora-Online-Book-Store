@@ -10,7 +10,7 @@ import com.novelora.NoveloraAPI.dto.DeleteBookDTO;
 import com.novelora.NoveloraAPI.service.DeleteBookService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "https://novelora.sardarsamiya.com"})
 public class DeleteBookController {
 
     @Autowired

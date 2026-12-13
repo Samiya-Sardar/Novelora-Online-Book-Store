@@ -22,7 +22,7 @@ import com.novelora.NoveloraAPI.dto.UserProfileDTO;
 import com.novelora.NoveloraAPI.service.UserProfileService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "https://novelora.sardarsamiya.com"})
 public class UserProfileController {
 
     @Autowired

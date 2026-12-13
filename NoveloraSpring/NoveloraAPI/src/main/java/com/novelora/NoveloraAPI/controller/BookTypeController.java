@@ -11,7 +11,7 @@ import com.novelora.NoveloraAPI.entity.BookType;
 import com.novelora.NoveloraAPI.repository.BookTypeRepo;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "https://novelora.sardarsamiya.com"})
 public class BookTypeController {
 
     @Autowired

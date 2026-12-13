@@ -11,7 +11,7 @@ import com.novelora.NoveloraAPI.entity.Category;
 import com.novelora.NoveloraAPI.service.CategoryService;
 
 @RestController
-@CrossOrigin(origins="http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "https://novelora.sardarsamiya.com"})
 public class CategoryController {
 	
 	@Autowired

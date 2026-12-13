@@ -10,7 +10,7 @@ import com.novelora.NoveloraAPI.service.DecreaseCartService;
 import com.novelora.NoveloraAPI.service.IncreaseCartService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "https://novelora.sardarsamiya.com"})
 public class CartQuantityController {
 	
 	 @Autowired

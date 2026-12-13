@@ -12,7 +12,7 @@ import com.novelora.NoveloraAPI.dto.CartItemDTO;
 import com.novelora.NoveloraAPI.service.GetCartService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "https://novelora.sardarsamiya.com"})
 public class GetCartController {
 
     @Autowired

@@ -8,7 +8,7 @@ import com.novelora.NoveloraAPI.dto.RazorpayOrderResponse;
 import com.novelora.NoveloraAPI.service.RazorpayService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "https://novelora.sardarsamiya.com"})
 public class RazorpayController {
 
     @Autowired

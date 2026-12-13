@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import com.novelora.NoveloraAPI.service.RemoveCartService;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = {"http://localhost:3000", "https://novelora.sardarsamiya.com"})
 public class RemoveCartController {
 
     @Autowired
