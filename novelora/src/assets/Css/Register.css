@@ -213,6 +213,24 @@ body{
 
 }
 
+@media(max-width:576px){
+
+    .register-container{
+        width:calc(100% - 24px);
+        margin:12px auto;
+        border-radius:18px;
+    }
+
+    .register-box{
+        padding:22px 18px;
+    }
+
+    .register-box h2{
+        font-size:28px;
+    }
+
+}
+
 /* ===== Enchanted Pastel Theme ===== */
 
 body{

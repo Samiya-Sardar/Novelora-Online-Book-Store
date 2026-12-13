@@ -515,7 +515,8 @@
   .user-home-page .hero-banner {
     flex-direction: column;
     text-align: center;
-    padding: 36px 28px;
+    padding: 34px 24px 54px;
+    min-height: auto;
   }
   .user-home-page .hero-text,
   .user-home-page .hero-image {
@@ -524,18 +525,122 @@
   .user-home-page .hero-text p {
     margin-left: auto;
     margin-right: auto;
+    font-size: 0.92rem;
+    margin-bottom: 20px;
   }
   .user-home-page .hero-image {
-    margin-top: 28px;
+    margin-top: 22px;
     text-align: center;
   }
+  .user-home-page .hero-image img {
+    width: 100%;
+    max-width: 280px;
+    max-height: 210px;
+  }
   .user-home-page .hero-text h1 {
-    font-size: 2.2rem;
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 991px) {
+  .user-home-page .main-content,
+  .user-home-page .main-content.expand {
+    margin-left: 60px !important;
   }
 }
 
 @media (max-width: 768px) {
-  .user-home-page .main-content {
-    margin-left: 82px;
+  /* Move carousel arrows to bottom flanking dots so they NEVER overlap text */
+  .user-home-page .novelora-hero-arrow {
+    top: auto;
+    bottom: 10px;
+    transform: none;
+    width: 30px;
+    height: 30px;
+    font-size: 0.9rem;
+  }
+  .user-home-page .novelora-hero-prev {
+    left: 14px;
+  }
+  .user-home-page .novelora-hero-next {
+    right: 14px;
+  }
+  .user-home-page .novelora-hero-indicators {
+    bottom: 23px;
+    gap: 6px;
+  }
+  .user-home-page .novelora-hero-indicators button {
+    width: 18px;
+    height: 3px;
+  }
+  .user-home-page .novelora-hero-indicators button.active {
+    width: 26px;
+  }
+  .user-home-page .slider-scroll-btn {
+    right: 4px;
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+  .user-home-page .section-title {
+    font-size: 1.35rem;
+  }
+  .user-home-page .view-all {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .user-home-page .hero-banner {
+    padding: 26px 16px 52px;
+    border-radius: 18px;
+  }
+  .user-home-page .novelora-hero-carousel {
+    border-radius: 18px;
+  }
+  .user-home-page .hero-text small {
+    font-size: 0.68rem;
+    letter-spacing: 1.8px;
+  }
+  .user-home-page .hero-text h1 {
+    font-size: 1.65rem;
+    margin: 10px 0 12px;
+  }
+  .user-home-page .hero-text p {
+    font-size: 0.85rem;
+    margin-bottom: 18px;
+  }
+  .user-home-page .explore-btn {
+    padding: 10px 22px;
+    font-size: 0.88rem;
+  }
+  .user-home-page .hero-image img {
+    max-width: 220px;
+    max-height: 170px;
+  }
+  .user-home-page .category-card {
+    height: 90px;
+    border-radius: 14px;
+  }
+  .user-home-page .category-card i {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .user-home-page .category-card p {
+    font-size: 0.8rem;
+  }
+  .user-home-page .book-card {
+    flex: 0 0 88%;
+    min-width: 210px;
+  }
+  .user-home-page .book-img img {
+    height: 220px;
+  }
+  .user-home-page .features-section {
+    margin-top: 40px;
+    margin-bottom: 24px;
+  }
+  .user-home-page .feature-box {
+    padding: 22px 14px;
   }
 }

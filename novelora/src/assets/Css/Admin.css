@@ -936,19 +936,13 @@ button:hover{
 
 .sidebar{
 
-    left:-260px;
-
-}
-
-.sidebar.show{
-
     left:0;
 
 }
 
 .main-content{
 
-    margin-left:0;
+    margin-left:60px;
 
 }
 
@@ -960,31 +954,34 @@ button:hover{
 
 .navbar{
 
-    padding:18px;
+    padding:12px 16px;
 
 }
 
 .welcome-section h2{
 
-    font-size:28px;
+    font-size:24px;
 
 }
 
 .stat-card{
 
     height:auto;
+    padding:20px;
 
 }
 
 .action-card{
 
     height:auto;
+    padding:22px;
 
 }
 
 .dashboard-card{
 
     overflow-x:auto;
+    padding:18px;
 
 }
 
@@ -1036,33 +1033,27 @@ button:hover{
 
 @media(max-width:576px){
 
-.navbar{
-
-    flex-direction:column;
-
-}
-
 .search-box{
 
-    height:48px;
+    height:44px;
 
 }
 
 .section-title{
 
-    font-size:22px;
+    font-size:20px;
 
 }
 
 .welcome-section h2{
 
-    font-size:24px;
+    font-size:22px;
 
 }
 
 .stat-info h2{
 
-    font-size:26px;
+    font-size:24px;
 
 }
 

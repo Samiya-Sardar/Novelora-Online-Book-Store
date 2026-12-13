@@ -348,27 +348,40 @@ padding:40px;
 
 @media(max-width:576px){
 
+body.login-page{
+
+padding:14px;
+
+}
+
+.login-card{
+
+border-radius:18px;
+min-height:auto;
+
+}
+
 .login-right{
 
-padding:25px;
+padding:22px 18px;
 
 }
 
 .login-left{
 
-padding:30px;
+padding:24px 18px;
 
 }
 
 .login-right h2{
 
-font-size:32px;
+font-size:28px;
 
 }
 
 .login-left h1{
 
-font-size:36px;
+font-size:32px;
 
 }
 

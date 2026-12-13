@@ -1769,26 +1769,296 @@ label.form-label {
   min-height: 100vh;
 }
 
+.navbar-controls {
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.navbar-inner-wrap {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.navbar-brand-group {
+  min-width: 0;
+}
+
 /* ==========================================================
-   RESPONSIVE
+   RESPONSIVE — TABLET & MOBILE
    ========================================================== */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 10, 22, 0.58);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 1040;
+  animation: fadeInBackdrop 0.2s ease;
+}
+
+@keyframes fadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html, body, #root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.main-content {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 @media (max-width: 992px) {
   .navbar-quick-links {
     display: none;
   }
 }
 
-@media (max-width: 768px) {
-  .main-content {
-    margin-left: 74px !important;
+@media (max-width: 991px) {
+  /* Keep sidebar ALWAYS visible on mobile as a slim icon rail */
+  .sidebar {
+    left: 0 !important;
+    z-index: 1050 !important;
   }
-  .sidebar:not(.collapsed) {
-    width: 224px !important;
+
+  .sidebar.collapsed {
+    width: 60px !important;
   }
+
+  .sidebar.mobile-open {
+    width: 235px !important;
+    box-shadow: 12px 0 40px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  .sidebar.collapsed .logo-section {
+    padding: 14px 6px !important;
+    min-height: 58px;
+  }
+
+  .sidebar.collapsed .toggle-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 1.15rem;
+  }
+
+  .sidebar.collapsed .sidebar-nav-scroll {
+    padding: 8px 6px !important;
+  }
+
+  .sidebar.collapsed .sidebar-menu li a {
+    padding: 6px 4px !important;
+  }
+
+  .sidebar.collapsed .sidebar-icon-pill {
+    width: 34px;
+    height: 34px;
+  }
+
+  .sidebar.collapsed .sidebar-bottom {
+    padding: 10px 6px !important;
+  }
+
+  .sidebar.collapsed .sidebar-bottom .logout-btn {
+    padding: 8px !important;
+  }
+
+  /* Main content sits flush beside the slim icon rail; overlay does not squeeze it */
+  .main-content,
+  .main-content.expand,
+  .main-content.expanded,
+  .user-home-page .main-content,
+  .user-home-page .main-content.expand {
+    margin-left: 60px !important;
+    width: calc(100% - 60px) !important;
+    min-width: 0 !important;
+  }
+
+  /* Disable hover tooltip on touch devices */
+  .sidebar.collapsed .sidebar-menu li a[data-label]:hover::before {
+    display: none !important;
+  }
+
   nav.navbar {
     padding: 12px 16px !important;
   }
+
   .expandable-search.expanded {
     width: 190px;
+  }
+
+  .novelora-footer,
+  .footer {
+    padding: 40px 20px 22px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Keep top navbar on a SINGLE sleek row */
+  nav.navbar,
+  .navbar {
+    flex-direction: row !important;
+    padding: 10px 10px !important;
+  }
+
+  .navbar-inner-wrap {
+    gap: 6px;
+  }
+
+  .navbar-brand-inline {
+    font-size: 0.9rem !important;
+    letter-spacing: 1px !important;
+    gap: 5px !important;
+  }
+
+  .navbar-brand-inline i {
+    font-size: 1rem;
+  }
+
+  .navbar-controls {
+    gap: 6px !important;
+  }
+
+  .expandable-search {
+    height: 34px !important;
+  }
+
+  .expandable-search.collapsed-search {
+    width: 34px !important;
+  }
+
+  .search-icon-btn {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 0.9rem !important;
+  }
+
+  nav.navbar.search-active .navbar-brand-group {
+    display: none !important;
+  }
+
+  nav.navbar.search-active .navbar-controls {
+    width: 100%;
+    margin-left: 0 !important;
+  }
+
+  nav.navbar.search-active .expandable-search.expanded {
+    flex: 1;
+    width: auto !important;
+    min-width: 0;
+  }
+
+  .theme-toggle-btn {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 10px !important;
+    font-size: 0.95rem !important;
+  }
+
+  .topnav-avatar,
+  .topnav-avatar-placeholder {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .navbar .logout {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    justify-content: center;
+    border-radius: 10px !important;
+  }
+
+  .navbar .logout span {
+    display: none !important;
+  }
+
+  /* Footer mobile polish */
+  .novelora-footer,
+  .footer {
+    padding: 32px 14px 20px !important;
+  }
+
+  .novelora-footer .container,
+  .footer .container {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .novelora-footer .footer-logo,
+  .footer .footer-logo {
+    font-size: 1.35rem;
+    letter-spacing: 1.8px;
+    margin-bottom: 10px;
+  }
+
+  .novelora-footer .footer-text,
+  .footer .footer-text {
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .novelora-footer h5,
+  .footer h5 {
+    font-size: 0.92rem;
+    margin-bottom: 10px;
+  }
+
+  .novelora-footer .footer-links li,
+  .footer .footer-links li {
+    margin-bottom: 6px;
+  }
+
+  .novelora-footer .footer-links a,
+  .footer .footer-links a {
+    font-size: 0.82rem;
+  }
+
+  .novelora-footer .social-links a,
+  .footer .social-links a {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+  }
+
+  .novelora-footer .footer-bottom,
+  .footer .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.78rem;
+  }
+
+  .novelora-footer .footer-bottom > div,
+  .footer .footer-bottom > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .novelora-footer .footer-bottom a,
+  .footer .footer-bottom a {
+    margin-left: 0 !important;
+  }
+
+  .form-card {
+    padding: 18px 14px !important;
+    border-radius: 16px !important;
+  }
+
+  /* Tighter container gutters inside main area on phones */
+  .main-content .container-fluid {
+    padding-left: 12px;
+    padding-right: 12px;
   }
 }

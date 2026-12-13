@@ -34,7 +34,7 @@ function Footer() {
                         </div>
                     </div>
 
-                    <div className="col-lg-2 col-md-6">
+                    <div className="col-lg-2 col-md-6 col-6">
                         <h5>Quick Links</h5>
                         <ul className="footer-links">
                             <li><Link to="/user">Home</Link></li>
@@ -44,7 +44,7 @@ function Footer() {
                         </ul>
                     </div>
 
-                    <div className="col-lg-3 col-md-6">
+                    <div className="col-lg-3 col-md-6 col-6">
                         <h5>Account</h5>
                         <ul className="footer-links">
                             <li><Link to="/profile">My Profile</Link></li>

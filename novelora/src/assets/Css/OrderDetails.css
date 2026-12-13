@@ -254,6 +254,18 @@
 }
 
 @media (max-width: 768px) {
+  .order-details-container {
+    padding: 18px 14px;
+  }
+  .order-details-card {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+  .order-success-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 16px;
+  }
   .journey-stepper {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -268,5 +280,19 @@
   }
   .journey-label {
     margin-top: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .order-item-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .order-back-btn,
+  .order-shop-btn,
+  .order-cancel-btn,
+  .order-return-btn {
+    padding: 8px 14px !important;
+    font-size: 0.85rem !important;
   }
 }

@@ -109,10 +109,10 @@ function SearchBar({ search, setSearch }) {
     const isUser = loggedInUser?.role === "User";
 
     return (
-        <nav className="navbar navbar-expand-lg">
-            <div className="container-fluid align-items-center">
+        <nav className={`navbar navbar-expand-lg ${isSearchExpanded ? "search-active" : ""}`}>
+            <div className="container-fluid align-items-center navbar-inner-wrap">
                 {/* Brand & Quick Nav Links (matching reference layout) */}
-                <div className="d-flex align-items-center">
+                <div className="d-flex align-items-center navbar-brand-group">
                     <Link
                         to={isUser ? "/user" : "/admin"}
                         className="navbar-brand-inline"
@@ -158,7 +158,7 @@ function SearchBar({ search, setSearch }) {
                 </div>
 
                 {/* Right Controls: Expandable Search + Theme Toggle + Avatar + Logout */}
-                <div className="ms-auto d-flex align-items-center gap-3">
+                <div className="ms-auto d-flex align-items-center navbar-controls">
                     <form
                         className={`expandable-search ${isSearchExpanded ? "expanded" : "collapsed-search"}`}
                         onSubmit={handleSearchSubmit}
