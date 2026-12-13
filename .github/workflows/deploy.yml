@@ -43,7 +43,7 @@ jobs:
       - name: Install dependencies & build
         working-directory: novelora
         run: |
-          npm ci
+          npm install --legacy-peer-deps
           CI=false npm run build
 
       - name: Assume AWS role via OIDC
