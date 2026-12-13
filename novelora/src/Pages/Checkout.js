@@ -1,7 +1,9 @@
 import "../assets/Css/Checkout.css";
+import { API_BASE_URL } from "../config/api";
 import { useEffect, useState } from "react";
 import UserSideBar from "../Components/UserSideBar";
 import SearchBar from "../Components/SearchBar";
+import Footer from "../Components/Footer";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -24,6 +26,10 @@ function Checkout() {
     const [state, setState] = useState("");
     const [pincode, setPincode] = useState("");
     const [paymentMethod, setPaymentMethod] = useState("COD");
+    const [savedAddresses, setSavedAddresses] = useState([]);
+    const [selectedAddressId, setSelectedAddressId] = useState(null);
+    const [addressMode, setAddressMode] = useState("saved");
+    const [search, setSearch] = useState("");
 
         const getCart = async () => {
 
@@ -32,7 +38,7 @@ function Checkout() {
         const loggedInUser = JSON.parse(localStorage.getItem("user"));
 
         const response = await axios.get(
-            `http://localhost:8080/cart/${loggedInUser.userId}`
+            `${API_BASE_URL}/cart/${loggedInUser.userId}`
         );
 
         setCartItems(response.data);
@@ -84,6 +90,8 @@ const placeOrder = async () => {
 
             userId: loggedInUser.userId,
 
+            addressId: selectedAddressId,
+
             fullName: loggedInUser.name,
 
             email: loggedInUser.email,
@@ -106,13 +114,17 @@ const placeOrder = async () => {
 
             shippingCharge: shipping,
 
+            offersUsed: 0,
+
+            offerCode: null,
+
             totalAmount: total
 
         };
 
         const response = await axios.post(
 
-            "http://localhost:8080/placeOrder",
+            `${API_BASE_URL}/placeOrder`,
 
             request
 
@@ -143,7 +155,7 @@ const openRazorpay = async () => {
 
         const response = await axios.post(
 
-            "http://localhost:8080/createRazorpayOrder",
+            `${API_BASE_URL}/createRazorpayOrder`,
 
             {
                 amount: total
@@ -190,7 +202,7 @@ const openRazorpay = async () => {
 
             theme: {
 
-                color: "#8F79D9"
+                color: "#A9CDBE"
 
             }
 
@@ -230,6 +242,29 @@ const handleCheckout = () => {
 
 useEffect(()=>{
     getCart();
+    // Load saved addresses and auto-fill default
+    if (loggedInUser?.userId) {
+        axios.get(`${API_BASE_URL}/profile/address/${loggedInUser.userId}`)
+            .then(res => {
+                const addrs = res.data || [];
+                setSavedAddresses(addrs);
+                const def = addrs.find(a => a.isDefault) || addrs[0];
+                if (def) {
+                    setAddressMode("saved");
+                    setSelectedAddressId(def.addressId);
+                    setPhone(def.phone || "");
+                    setHouseNo(def.houseNo || "");
+                    setStreet(def.street || "");
+                    setCity(def.city || "");
+                    setState(def.state || "");
+                    setPincode(def.pincode || "");
+                } else {
+                    setAddressMode("new");
+                }
+            })
+            .catch(() => { /* no saved addresses â€“ that's fine */ });
+    }
+// eslint-disable-next-line react-hooks/exhaustive-deps
 },[]);
 
 const subtotal = cartItems.reduce(
@@ -262,7 +297,7 @@ const total = subtotal + shipping;
                     }
                 >
 
-                    <SearchBar />
+                    <SearchBar search={search} setSearch={setSearch} />
 
                     <div className="checkout-container">
 
@@ -377,6 +412,80 @@ const total = subtotal + shipping;
                                         Shipping Address
 
                                     </h4>
+
+                                    {/* Saved vs New Address Mode Toggle */}
+                                    {savedAddresses.length > 0 && (
+                                        <div className="mt-3 mb-3">
+                                            <div className="address-mode-toggle mb-3">
+                                                <button
+                                                    type="button"
+                                                    className={`address-mode-btn ${addressMode === "saved" ? "active" : ""}`}
+                                                    onClick={() => {
+                                                        setAddressMode("saved");
+                                                        const def = savedAddresses.find(x => x.addressId === selectedAddressId) || savedAddresses[0];
+                                                        if (def) {
+                                                            setSelectedAddressId(def.addressId);
+                                                            setPhone(def.phone || "");
+                                                            setHouseNo(def.houseNo || "");
+                                                            setStreet(def.street || "");
+                                                            setCity(def.city || "");
+                                                            setState(def.state || "");
+                                                            setPincode(def.pincode || "");
+                                                        }
+                                                    }}
+                                                >
+                                                    <i className="bi bi-bookmark-check me-1"></i>
+                                                    Use Saved Address
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    className={`address-mode-btn ${addressMode === "new" ? "active" : ""}`}
+                                                    onClick={() => {
+                                                        setAddressMode("new");
+                                                        setSelectedAddressId(null);
+                                                        setHouseNo("");
+                                                        setStreet("");
+                                                        setCity("");
+                                                        setState("");
+                                                        setPincode("");
+                                                    }}
+                                                >
+                                                    <i className="bi bi-plus-circle me-1"></i>
+                                                    New Address
+                                                </button>
+                                            </div>
+
+                                            {addressMode === "saved" && (
+                                                <div>
+                                                    <label className="form-label fw-semibold">Select saved address</label>
+                                                    <select
+                                                        className="form-select"
+                                                        value={selectedAddressId || ""}
+                                                        onChange={e => {
+                                                            const id = parseInt(e.target.value);
+                                                            setSelectedAddressId(id);
+                                                            const a = savedAddresses.find(x => x.addressId === id);
+                                                            if (a) {
+                                                                setPhone(a.phone || "");
+                                                                setHouseNo(a.houseNo || "");
+                                                                setStreet(a.street || "");
+                                                                setCity(a.city || "");
+                                                                setState(a.state || "");
+                                                                setPincode(a.pincode || "");
+                                                            }
+                                                        }}
+                                                    >
+                                                        <option value="">-- Select a saved address --</option>
+                                                        {savedAddresses.map(a => (
+                                                            <option key={a.addressId} value={a.addressId}>
+                                                                {a.addressType}: {a.houseNo}, {a.street}, {a.city}
+                                                            </option>
+                                                        ))}
+                                                    </select>
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
 
                                     <div className="row mt-4">
 
@@ -613,6 +722,8 @@ const total = subtotal + shipping;
                         </div>
 
                     </div>
+
+                    <Footer />
 
                 </div>
 

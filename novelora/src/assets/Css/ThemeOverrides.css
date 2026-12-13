@@ -1,0 +1,299 @@
+/* Final shared theme layer. Loaded after page styles so legacy hard-coded
+   selectors cannot split the visual system into separate page themes. */
+:root, [data-theme="dark"], [data-theme="light"] {
+  --bg: var(--bg-main);
+  --white: var(--bg-card);
+  --sidebar: var(--bg-sidebar);
+  --sidebar-dark: var(--bg-sidebar);
+  --primary: var(--forest-sage);
+  --primary-light: var(--pale-celadon);
+  --gold: var(--accent-gold);
+  --text: var(--text-primary);
+  --text-light: var(--text-secondary);
+  --border: var(--border-subtle);
+}
+[data-theme="dark"] .user-home-page,
+[data-theme="dark"] .book-catalog-page,
+[data-theme="dark"] .cart-page,
+[data-theme="dark"] .checkout-page,
+[data-theme="dark"] .my-orders-page,
+[data-theme="dark"] .wishlist-page,
+[data-theme="dark"] .admin-home-page,
+[data-theme="dark"] .manage-orders-page,
+[data-theme="dark"] .profile-page { background: var(--indigo) !important; color: var(--text-primary) !important; }
+
+[data-theme="light"] .user-home-page,
+[data-theme="light"] .book-catalog-page,
+[data-theme="light"] .cart-page,
+[data-theme="light"] .checkout-page,
+[data-theme="light"] .my-orders-page,
+[data-theme="light"] .wishlist-page,
+[data-theme="light"] .admin-home-page,
+[data-theme="light"] .manage-orders-page,
+[data-theme="light"] .profile-page { background: var(--soft-white) !important; color: var(--indigo) !important; }
+
+[data-theme="dark"] .user-home-page .sidebar,
+[data-theme="dark"] .admin-home-page .sidebar,
+[data-theme="dark"] .manage-orders-page .sidebar { background: var(--indigo) !important; }
+[data-theme="light"] .user-home-page .sidebar,
+[data-theme="light"] .admin-home-page .sidebar,
+[data-theme="light"] .manage-orders-page .sidebar { background: var(--celadon) !important; }
+
+[data-theme="dark"] .user-home-page .navbar,
+[data-theme="dark"] .admin-home-page .navbar,
+[data-theme="dark"] .manage-orders-page .navbar,
+[data-theme="dark"] .profile-page .navbar,
+[data-theme="dark"] .main-content > .navbar { background: var(--bg-topbar) !important; border-color: var(--border-subtle) !important; }
+[data-theme="light"] .user-home-page .navbar,
+[data-theme="light"] .admin-home-page .navbar,
+[data-theme="light"] .manage-orders-page .navbar,
+[data-theme="light"] .profile-page .navbar,
+[data-theme="light"] .main-content > .navbar { background: var(--soft-white) !important; border-color: var(--warm-grey) !important; }
+
+[data-theme="dark"] .user-home-page .sidebar li.active,
+[data-theme="dark"] .user-home-page .sidebar li:hover,
+[data-theme="dark"] .admin-home-page .sidebar li.active,
+[data-theme="dark"] .admin-home-page .sidebar li:hover { background: var(--forest-sage) !important; }
+[data-theme="light"] .user-home-page .sidebar li.active,
+[data-theme="light"] .user-home-page .sidebar li:hover,
+[data-theme="light"] .admin-home-page .sidebar li.active,
+[data-theme="light"] .admin-home-page .sidebar li:hover { background: var(--forest-sage) !important; }
+
+[data-theme="dark"] .user-home-page .hero-banner,
+[data-theme="dark"] .user-home-page .category-card,
+[data-theme="dark"] .user-home-page .book-card,
+[data-theme="dark"] .user-home-page .feature-box,
+[data-theme="dark"] .book-catalog-page .filter-section,
+[data-theme="dark"] .book-catalog-page .catalog-book-card,
+[data-theme="dark"] .cart-page .cart-card,
+[data-theme="dark"] .cart-page .summary-card,
+[data-theme="dark"] .checkout-page .checkout-card,
+[data-theme="dark"] .checkout-page .checkout-summary,
+[data-theme="dark"] .checkout-page .payment-option,
+[data-theme="dark"] .my-orders-page .order-card,
+[data-theme="dark"] .wishlist-page .wishlist-card,
+[data-theme="dark"] .admin-home-page .dashboard-card,
+[data-theme="dark"] .admin-home-page .stat-card,
+[data-theme="dark"] .admin-home-page .action-card,
+[data-theme="dark"] .manage-orders-page .orders-table-card,
+[data-theme="dark"] .profile-page .profile-avatar-card,
+[data-theme="dark"] .profile-page .profile-details-card,
+[data-theme="dark"] .profile-page .profile-addresses-card { background: var(--bg-card) !important; color: var(--ivory) !important; border-color: var(--border-subtle) !important; }
+
+[data-theme="light"] .user-home-page .hero-banner,
+[data-theme="light"] .user-home-page .category-card,
+[data-theme="light"] .user-home-page .book-card,
+[data-theme="light"] .user-home-page .feature-box,
+[data-theme="light"] .book-catalog-page .filter-section,
+[data-theme="light"] .book-catalog-page .catalog-book-card,
+[data-theme="light"] .cart-page .cart-card,
+[data-theme="light"] .cart-page .summary-card,
+[data-theme="light"] .checkout-page .checkout-card,
+[data-theme="light"] .checkout-page .checkout-summary,
+[data-theme="light"] .checkout-page .payment-option,
+[data-theme="light"] .my-orders-page .order-card,
+[data-theme="light"] .wishlist-page .wishlist-card,
+[data-theme="light"] .admin-home-page .dashboard-card,
+[data-theme="light"] .admin-home-page .stat-card,
+[data-theme="light"] .admin-home-page .action-card,
+[data-theme="light"] .manage-orders-page .orders-table-card,
+[data-theme="light"] .profile-page .profile-avatar-card,
+[data-theme="light"] .profile-page .profile-details-card,
+[data-theme="light"] .profile-page .profile-addresses-card { background: var(--soft-white) !important; color: var(--indigo) !important; border-color: var(--warm-grey) !important; }
+
+[data-theme="dark"] .user-home-page .hero-text h1,
+[data-theme="dark"] .user-home-page .section-title,
+[data-theme="dark"] .user-home-page .book-body h6,
+[data-theme="dark"] .user-home-page .category-card p,
+[data-theme="dark"] .user-home-page .feature-box h5,
+[data-theme="dark"] .user-home-page .hero-text p,
+[data-theme="dark"] .user-home-page .book-body small,
+[data-theme="dark"] .user-home-page .feature-box p { color: var(--ivory) !important; }
+[data-theme="light"] .user-home-page .hero-text h1,
+[data-theme="light"] .user-home-page .section-title,
+[data-theme="light"] .user-home-page .book-body h6,
+[data-theme="light"] .user-home-page .category-card p,
+[data-theme="light"] .user-home-page .feature-box h5,
+[data-theme="light"] .user-home-page .hero-text p,
+[data-theme="light"] .user-home-page .book-body small,
+[data-theme="light"] .user-home-page .feature-box p { color: var(--indigo) !important; }
+
+.user-home-page .hero-text span,
+.user-home-page .category-card i,
+.user-home-page .view-all,
+.user-home-page .price-row span { color: var(--gold) !important; }
+.user-home-page .explore-btn,
+.user-home-page .newsletter button,
+.book-catalog-page .cart-btn,
+.cart-page .payment-btn,
+.checkout-page .place-order-btn { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--indigo) !important; }
+.user-home-page .explore-btn:hover,
+.user-home-page .newsletter button:hover,
+.book-catalog-page .cart-btn:hover,
+.cart-page .payment-btn:hover,
+.checkout-page .place-order-btn:hover { background: var(--celadon) !important; border-color: var(--celadon) !important; }
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .checkout-card textarea { background: var(--bg-input) !important; color: var(--ivory) !important; border-color: var(--border-subtle) !important; }
+[data-theme="light"] .form-control,
+[data-theme="light"] .form-select,
+[data-theme="light"] .checkout-card textarea { background: var(--bg-input) !important; color: var(--indigo) !important; border-color: var(--warm-grey) !important; }
+
+/* Purple is retired. All primary controls are celadon by default and gold on hover. */
+.sidebar-menu li.active a,
+.sidebar-menu li:hover a { background: var(--celadon) !important; color: var(--indigo) !important; }
+.sidebar-menu li.active a i,
+.sidebar-menu li:hover a i { color: var(--indigo) !important; }
+.sidebar-bottom .logout-btn,
+.logout-btn { background: var(--celadon) !important; border-color: var(--celadon) !important; color: var(--indigo) !important; box-shadow: none !important; }
+.sidebar-bottom .logout-btn:hover,
+.logout-btn:hover { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--indigo) !important; }
+
+.btn-primary,
+.btn-success,
+.explore-btn,
+.newsletter button,
+.cart-btn,
+.view-btn,
+.add-cart-btn,
+.review-btn,
+.payment-btn,
+.place-order-btn,
+.wishlist-explore-btn,
+.wishlist-cart-btn,
+.wishlist-view-btn,
+.profile-save-btn,
+.profile-add-addr-btn,
+.action-card button { background: var(--celadon) !important; border-color: var(--celadon) !important; color: var(--indigo) !important; box-shadow: none !important; }
+.btn-primary:hover,
+.btn-success:hover,
+.explore-btn:hover,
+.newsletter button:hover,
+.cart-btn:hover,
+.view-btn:hover,
+.add-cart-btn:hover,
+.review-btn:hover,
+.payment-btn:hover,
+.place-order-btn:hover,
+.wishlist-explore-btn:hover,
+.wishlist-cart-btn:hover:not(:disabled),
+.wishlist-view-btn:hover,
+.profile-save-btn:hover,
+.profile-add-addr-btn:hover,
+.action-card button:hover { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--indigo) !important; }
+
+/* Legacy purple text/borders on user-facing elements are mapped to celadon. */
+.user-home-page a,
+.book-catalog-page a,
+.cart-page a,
+.checkout-page a,
+.my-orders-page a,
+.wishlist-page a,
+.profile-page a,
+.admin-home-page a,
+.manage-orders-page a { color: var(--celadon) !important; }
+.user-home-page .hero-text small,
+.user-home-page .category-card i,
+.user-home-page .section-title,
+.book-catalog-page .catalog-subtitle,
+.book-catalog-page .catalog-header h2,
+.profile-page .profile-section-title i,
+.manage-orders-page .eyebrow { color: var(--celadon) !important; }
+.user-home-page .view-all,
+.user-home-page .price-row span,
+.user-home-page .hero-text span,
+.address-default-badge,
+.accent-gold { color: var(--gold) !important; }
+.badge.bg-primary,
+.badge.bg-primary-subtle,
+.bg-primary { background-color: var(--celadon) !important; color: var(--indigo) !important; }
+.text-primary { color: var(--celadon) !important; }
+
+/* Consistent interaction contract across legacy and new components. */
+button:not(.toggle-btn):not(.theme-toggle-btn):not(.logout):not(.carousel-control-prev):not(.carousel-control-next):not(.address-delete-btn):not(.btn-close),
+.btn:not(.btn-link):not(.btn-close):not(.profile-cancel-btn) { background: var(--celadon) !important; border-color: var(--celadon) !important; color: var(--indigo) !important; }
+button:not(.toggle-btn):not(.theme-toggle-btn):not(.logout):not(.carousel-control-prev):not(.carousel-control-next):not(.address-delete-btn):not(.btn-close):hover,
+.btn:not(.btn-link):not(.btn-close):not(.profile-cancel-btn):hover { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--indigo) !important; }
+
+/* Gold is the deliberate emphasis color; celadon/indigo carry structure. */
+[data-theme="dark"] .sidebar .logo,
+[data-theme="dark"] .sidebar .toggle-btn,
+[data-theme="dark"] .sidebar i,
+[data-theme="dark"] .user-home-page .category-card i,
+[data-theme="dark"] .user-home-page .feature-icon i,
+[data-theme="dark"] .profile-section-title i { color: var(--gold) !important; }
+[data-theme="light"] .sidebar .logo,
+[data-theme="light"] .sidebar .toggle-btn,
+[data-theme="light"] .sidebar i,
+[data-theme="light"] .user-home-page .category-card i,
+[data-theme="light"] .user-home-page .feature-icon i,
+[data-theme="light"] .profile-section-title i { color: var(--indigo) !important; }
+
+[data-theme="dark"] .user-home-page .hero-text h1,
+[data-theme="dark"] .user-home-page .hero-text p,
+[data-theme="dark"] .user-home-page .section-title,
+[data-theme="dark"] .user-home-page .book-body h6,
+[data-theme="dark"] .user-home-page .category-card p,
+[data-theme="dark"] .user-home-page .feature-box h5,
+[data-theme="dark"] .user-home-page .feature-box p { color: var(--text-primary) !important; }
+[data-theme="light"] .user-home-page .hero-text h1,
+[data-theme="light"] .user-home-page .hero-text p,
+[data-theme="light"] .user-home-page .section-title,
+[data-theme="light"] .user-home-page .book-body h6,
+[data-theme="light"] .user-home-page .category-card p,
+[data-theme="light"] .user-home-page .feature-box h5,
+[data-theme="light"] .user-home-page .feature-box p { color: var(--indigo) !important; }
+
+.user-home-page .hero-text span,
+.user-home-page .hero-text small,
+.user-home-page .explore-btn,
+.user-home-page .newsletter button { color: var(--gold) !important; }
+.user-home-page .explore-btn,
+.user-home-page .newsletter button { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--indigo) !important; }
+.user-home-page .explore-btn:hover,
+.user-home-page .newsletter button:hover { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--indigo) !important; filter: brightness(1.08); }
+
+/* Search is one unified control; remove the old white capsule edge. */
+.search-box,
+.search-box input { background: var(--bg-input) !important; border-color: var(--border-subtle) !important; }
+.search-box { box-shadow: none !important; overflow: hidden; }
+.search-box input::placeholder { color: var(--gold) !important; opacity: .9; }
+[data-theme="dark"] .search-box i { color: var(--gold) !important; }
+[data-theme="light"] .search-box i { color: var(--indigo) !important; }
+
+/* Footer follows the same surface, text, border, and accent rules. */
+[data-theme="dark"] .footer { background: var(--bg-card) !important; border-color: var(--border-subtle) !important; color: var(--text-primary) !important; }
+[data-theme="light"] .footer { background: var(--soft-white) !important; border-color: var(--warm-grey) !important; color: var(--indigo) !important; }
+.footer h2, .footer h5, .footer p, .footer li, .footer a { color: var(--text-primary) !important; }
+.footer a:hover { color: var(--gold) !important; }
+.footer .social-links a { background: var(--bg-input) !important; color: var(--gold) !important; border-color: var(--border-subtle) !important; }
+
+/* Homepage-specific legacy selectors need equal specificity to win. */
+[data-theme="dark"] .user-home-page .search-box,
+[data-theme="light"] .user-home-page .search-box { background: var(--bg-input) !important; border: 1px solid var(--border-subtle) !important; box-shadow: none !important; }
+[data-theme="dark"] .user-home-page .search-box input,
+[data-theme="light"] .user-home-page .search-box input { background: transparent !important; border: 0 !important; color: var(--text-primary) !important; }
+[data-theme="dark"] .user-home-page .search-box input::placeholder,
+[data-theme="light"] .user-home-page .search-box input::placeholder { color: var(--gold) !important; opacity: 1 !important; }
+[data-theme="dark"] .user-home-page .search-box i { color: var(--gold) !important; }
+[data-theme="light"] .user-home-page .search-box i { color: var(--indigo) !important; }
+
+[data-theme="dark"] .user-home-page .sidebar-menu a i { color: var(--gold) !important; }
+[data-theme="light"] .user-home-page .sidebar-menu a i { color: var(--indigo) !important; }
+[data-theme="dark"] .user-home-page .category-card i,
+[data-theme="dark"] .user-home-page .feature-icon i { color: var(--gold) !important; }
+[data-theme="light"] .user-home-page .category-card i,
+[data-theme="light"] .user-home-page .feature-icon i { color: var(--indigo) !important; }
+
+[data-theme="dark"] .user-home-page .hero-text h1 span,
+[data-theme="light"] .user-home-page .hero-text h1 span { color: var(--gold) !important; }
+[data-theme="dark"] .user-home-page .explore-btn,
+[data-theme="light"] .user-home-page .explore-btn { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--indigo) !important; }
+[data-theme="dark"] .user-home-page .explore-btn:hover,
+[data-theme="light"] .user-home-page .explore-btn:hover { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--indigo) !important; filter: brightness(1.08); }
+
+.login-card, .register-container, .login-right, .register-box,
+.login-btn, .register-btn, .signup-btn { background: var(--bg-card) !important; border-color: var(--border-subtle) !important; color: var(--text-primary) !important; }
+.login-btn, .register-btn, .signup-btn { background: var(--celadon) !important; color: var(--indigo) !important; }
+.login-btn:hover, .register-btn:hover, .signup-btn:hover { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--indigo) !important; }

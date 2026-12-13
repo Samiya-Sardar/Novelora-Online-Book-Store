@@ -1,8 +1,10 @@
 import '../assets/Css/ManageUsers.css';
+import { API_BASE_URL } from "../config/api";
 import { useState , useEffect} from "react";
 import axios from "axios";
 import SearchBar from '../Components/SearchBar';
 import Sidebar from '../Components/SideBar';
+import { toast } from 'react-toastify';
 function ManageUsers (){
       const [isSidebarOpen, setIsSidebarOpen] = useState(true);
       const [users, setUsers] = useState([]);
@@ -37,7 +39,7 @@ const [newUser, setNewUser] = useState({
 
     try {
 
-        const response = await axios.get("http://localhost:8080/users");
+        const response = await axios.get(`${API_BASE_URL}/users`);
 
         setUsers(response.data);
 
@@ -73,7 +75,7 @@ const addUser = async () => {
     try {
 
         const response = await axios.post(
-            "http://localhost:8080/adduser",
+            `${API_BASE_URL}/adduser`,
             newUser
         );
 
@@ -131,14 +133,14 @@ const deleteUser = async (userId) => {
         return;
     }
     try{
-        const response = await axios.post("http://localhost:8080/deleteuser",{userId:userId});
-        alert(response.data);
+        const response = await axios.post(`${API_BASE_URL}/deleteuser`,{userId:userId});
+        toast.success(response.data || "User deleted successfully!");
         getAllUsers();
     }
 
 catch(error){
     console.log(error);
-    alert("Something went wrong!");
+    toast.error("Something went wrong!");
 }
 }
 const updateUserRole = async () => {
@@ -146,16 +148,16 @@ const updateUserRole = async () => {
     try {
 
         const response = await axios.post(
-            "http://localhost:8080/userrole",
+            `${API_BASE_URL}/userrole`,
             {
                 userId: editUser.userId,
                 role: editUser.role
             }
         );
 
-        alert(response.data);
+        toast.success(response.data || "User role changed successfully!");
 
-        if(response.data==="User role changed successfully!"){
+        if(String(response.data).toLowerCase().includes("successfully")){
 
             setShowEditModal(false);
 
@@ -169,7 +171,7 @@ const updateUserRole = async () => {
 
         console.log(error);
 
-        alert("Something went wrong!");
+        toast.error("Something went wrong!");
 
     }
 

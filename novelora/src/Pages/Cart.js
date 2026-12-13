@@ -1,5 +1,7 @@
 import UserSideBar from "../Components/UserSideBar";
+import { API_BASE_URL } from "../config/api";
 import SearchBar from "../Components/SearchBar";
+import Footer from "../Components/Footer";
 import "../assets/Css/Cart.css";
 import { Link } from "react-router-dom";
 
@@ -22,7 +24,7 @@ function Cart() {
         const loggedInUser = JSON.parse(localStorage.getItem("user"));
 
         const response = await axios.get(
-            `http://localhost:8080/cart/${loggedInUser.userId}`
+            `${API_BASE_URL}/cart/${loggedInUser.userId}`
         );
 
         setCartItems(response.data);
@@ -41,7 +43,7 @@ const removeFromCart = async (cartId) => {
     try {
 
         await axios.post(
-            `http://localhost:8080/cart/remove/${cartId}`
+            `${API_BASE_URL}/cart/remove/${cartId}`
         );
 
         toast.success("Book removed from cart");
@@ -73,7 +75,7 @@ const increaseQuantity = async (cartId) => {
     try {
 
         await axios.post(
-            `http://localhost:8080/cart/increase/${cartId}`
+            `${API_BASE_URL}/cart/increase/${cartId}`
         );
 
         getCart();
@@ -93,7 +95,7 @@ const decreaseQuantity = async (cartId) => {
     try {
 
         await axios.post(
-            `http://localhost:8080/cart/decrease/${cartId}`
+            `${API_BASE_URL}/cart/decrease/${cartId}`
         );
 
         getCart();
@@ -150,6 +152,8 @@ useEffect(() => {
                     <div className="row">
 
                         {/* ================= CART ITEMS ================= */}
+
+                        <div className={cartItems.length > 0 ? "col-lg-8" : "col-12"}>
 
                        {cartItems.length > 0 ? (
 
@@ -211,7 +215,7 @@ useEffect(() => {
 
         <i
             className="bi bi-cart-x"
-            style={{ fontSize: "80px", color: "#8F79D9" }}
+            style={{ fontSize: "80px", color: "#A9CDBE" }}
         ></i>
 
         <h3 className="mt-3">
@@ -225,9 +229,11 @@ useEffect(() => {
     </div>
 
 )}
+                        </div>
 
-                        {/* ================= ORDER SUMMARY ================= */}
+                        {/* ================= ORDER SUMMARY (only when cart has items) ================= */}
 
+                        {cartItems.length > 0 && (
                         <div className="col-lg-4">
 
                             <div className="summary-card">
@@ -265,10 +271,13 @@ useEffect(() => {
                             </div>
 
                         </div>
+                        )}
 
                     </div>
 
                 </div>
+
+                <Footer />
 
             </div>
 

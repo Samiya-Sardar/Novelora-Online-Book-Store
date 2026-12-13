@@ -19,7 +19,7 @@ public class RegisterUserRepo {
     public String registerUser(RegisterUser request) {
 
     	SimpleJdbcCall jdbcCall = new SimpleJdbcCall(jdbcTemplate)
-    	        .withProcedureName("RegisterUser");
+    	        .withProcedureName("UserRegister");
 
     	MapSqlParameterSource params = new MapSqlParameterSource();
 

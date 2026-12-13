@@ -1,11 +1,25 @@
 import '../assets/Css/Register.css';
+import { API_BASE_URL } from "../config/api";
 import axios from "axios";
-import {useState} from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 
 
 function Register() {
+    const navigate=useNavigate();
+
+    useEffect(() => {
+        const loggedInUser = JSON.parse(localStorage.getItem("user"));
+        if (loggedInUser && loggedInUser.userId) {
+            if (loggedInUser.role === "Admin") {
+                navigate("/admin", { replace: true });
+            } else {
+                navigate("/user", { replace: true });
+            }
+        }
+    }, [navigate]);
+
     const [user,setUser]=useState({
         username:"",
         fullname:"",
@@ -15,7 +29,7 @@ function Register() {
     const registerUser = async (e) =>{
         e.preventDefault();
         try{
-            const response=await axios.post("http://localhost:8080/register",user);
+            const response=await axios.post(`${API_BASE_URL}/register`,user);
             alert(response.data);
             if (response.data==="Registration Successfull!!"){
             navigate("/login");
@@ -27,7 +41,6 @@ function Register() {
             console.log(error);
         }
     }
-    const navigate=useNavigate();
     return (
           <div className="container d-flex justify-content-center align-items-center min-vh-100">
         <div className="register-container row g-0">

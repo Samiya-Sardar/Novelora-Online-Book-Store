@@ -36,6 +36,13 @@ public class AddBookRepo {
 
         Map<String, Object> result = jdbcCall.execute(params);
 
+        if (request.getBookTypeId() != null) {
+            jdbcTemplate.update(
+                "UPDATE books SET book_type_id = ? WHERE title = ? AND author = ?",
+                request.getBookTypeId(), request.getTitle(), request.getAuthor()
+            );
+        }
+
         return (String) result.get("p_message");
 
     }

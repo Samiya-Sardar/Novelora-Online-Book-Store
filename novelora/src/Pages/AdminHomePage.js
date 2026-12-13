@@ -1,4 +1,5 @@
 import '../assets/Css/Admin.css';
+import { API_BASE_URL } from "../config/api";
 import { useEffect, useState } from "react";
 import Sidebar from '../Components/SideBar';
 import SearchBar from '../Components/SearchBar';
@@ -18,7 +19,7 @@ function AdminHomePage (){
 const [books,setBooks]=useState([]);
 const getBooks = async () => {
     try {
-        const response = await axios.get("http://localhost:8080/books");
+        const response = await axios.get(`${API_BASE_URL}/books`);
         setBooks(response.data);
     }
 
@@ -32,7 +33,7 @@ const getCategories = async () => {
 
     try {
 
-        const response = await axios.get("http://localhost:8080/categories");
+        const response = await axios.get(`${API_BASE_URL}/categories`);
 
         setCategories(response.data);
 
@@ -250,19 +251,19 @@ const totalBooks=books.length;
 
         <div className="col-lg-3 col-md-6">
 
-            <div className="action-card">
+            <Link to="/manageorders"><div className="action-card">
 
                 <div className="action-icon">
 
-                    <i className="bi bi-file-earmark-bar-graph"></i>
+                    <i className="bi bi-box-seam"></i>
 
                 </div>
 
-                <h5>Generate Report</h5>
+                <h5>Manage Orders</h5>
 
-                <p>Download analytics.</p>
+                <p>Review and update statuses.</p>
 
-            </div>
+            </div></Link>
 
         </div>
 

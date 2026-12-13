@@ -1,16 +1,19 @@
 import '../assets/Css/BookDetails.css'
-import { useParams } from "react-router-dom";
+import { API_BASE_URL } from "../config/api";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import axios from 'axios';
 import { useEffect, useState } from "react";
 import SearchBar from '../Components/SearchBar';
 import UserSideBar from '../Components/UserSideBar';
+import Footer from '../Components/Footer';
 import { toast } from 'react-toastify';
-import { useNavigate } from 'react-router-dom';
 
 function BookDetails (){
     const [isSidebarOpen, setIsSidebarOpen] = useState(true);
     const navigate=useNavigate();
     const [similarBooks,setSimilarBooks]=useState([]);
+    const [isWishlisted, setIsWishlisted] = useState(false);
+    const [showSimilar, setShowSimilar] = useState(false);
     const toggleSidebar = () => {
     
         setIsSidebarOpen(!isSidebarOpen);
@@ -22,7 +25,7 @@ function BookDetails (){
     const getBook= async ()=>{
         try{
             const response= await axios.get(
-                `http://localhost:8080/book/${id}`
+                `${API_BASE_URL}/book/${id}`
             );
             setBook(response.data);
             
@@ -37,7 +40,7 @@ function BookDetails (){
     try {
 
         const response = await axios.get(
-            "http://localhost:8080/books"
+            `${API_BASE_URL}/books`
         );
 
         setSimilarBooks(response.data);
@@ -64,34 +67,64 @@ const filteredSimilarBooks = similarBooks
     useEffect(()=> {
         getBook();
         getAllBooks();
+        const loggedInUser = JSON.parse(localStorage.getItem("user"));
+        if (loggedInUser && loggedInUser.userId) {
+            axios.get(`${API_BASE_URL}/wishlist/${loggedInUser.userId}`)
+                .then((res) => {
+                    const found = (res.data || []).some((item) => Number(item.bookId) === Number(id));
+                    setIsWishlisted(found);
+                })
+                .catch((err) => console.log(err));
+        }
     },[id])
 
     const addToCart = async () => {
+        try {
+            const loggedInUser = JSON.parse(localStorage.getItem("user"));
+            if (!loggedInUser || !loggedInUser.userId) {
+                toast.warning("Please login to add books to cart");
+                navigate("/login");
+                return;
+            }
 
-    try {
+            const response = await axios.post(
+                `${API_BASE_URL}/addtocart`,
+                {
+                    userId: loggedInUser.userId,
+                    bookId: book.bookId
+                }
+            );
 
-        const loggedInUser = JSON.parse(localStorage.getItem("user"));
+            toast.success(response.data?.message || "Book added to cart successfully!");
+        }
+        catch(error){
+            console.log(error);
+            toast.error("Unable to add book to cart");
+        }
+    };
 
-        const response = await axios.post(
-            "http://localhost:8080/addtocart",
-            {
+    const addToWishlist = async () => {
+        try {
+            const loggedInUser = JSON.parse(localStorage.getItem("user"));
+            if (!loggedInUser || !loggedInUser.userId) {
+                toast.warning("Please login to add to wishlist");
+                navigate("/login");
+                return;
+            }
+
+            const response = await axios.post(`${API_BASE_URL}/wishlist/add`, {
                 userId: loggedInUser.userId,
                 bookId: book.bookId
-            }
-        );
+            });
 
-        toast.success(response.data.message);
-
-    }
-    catch(error){
-
-        console.log(error);
-
-        toast.error("Unable to add book to cart");
-
-    }
-
-};
+            setIsWishlisted(true);
+            toast.success(response.data?.message || "Book added to your wishlist");
+        }
+        catch (error) {
+            console.log(error);
+            toast.error("Unable to add book to wishlist");
+        }
+    };
     
 
     if(!book){
@@ -103,7 +136,7 @@ const filteredSimilarBooks = similarBooks
     return(
 
 
-<div class="d-flex">
+<div className="book-details-page d-flex">
      <UserSideBar
         isSidebarOpen={isSidebarOpen}
         toggleSidebar={toggleSidebar}
@@ -113,7 +146,7 @@ const filteredSimilarBooks = similarBooks
     className={
         isSidebarOpen
             ? "main-content flex-grow-1"
-            : "main-content flex-grow-1 expanded"
+            : "main-content flex-grow-1 expand"
     }
 >
 <SearchBar />
@@ -125,29 +158,29 @@ const filteredSimilarBooks = similarBooks
 
 <nav>
 
-<ol class="breadcrumb">
+<ol className="breadcrumb">
 
-<li class="breadcrumb-item">
+<li className="breadcrumb-item">
 
-<a href="#">
+<Link to="/user">
 
 Home
 
-</a>
+</Link>
 
 </li>
 
-<li class="breadcrumb-item">
+<li className="breadcrumb-item">
 
-<a href="#">
+<Link to="/bookcatalog">
 
 Books
 
-</a>
+</Link>
 
 </li>
 
-<li class="breadcrumb-item active">{book.title}</li>
+<li className="breadcrumb-item active">{book.title}</li>
 
 </ol>
 
@@ -182,11 +215,11 @@ Add to Cart
 
 </button>
 
-<button class="btn wishlist-btn w-100 mt-3">
+<button className={`btn wishlist-btn w-100 mt-3 ${isWishlisted ? "wishlisted" : ""}`} onClick={addToWishlist}>
 
-<i class="bi bi-heart"></i>
+<i className={`bi ${isWishlisted ? "bi-heart-fill" : "bi-heart"}`}></i>
 
-Wishlist
+{isWishlisted ? "Wishlisted" : "Wishlist"}
 
 </button>
 
@@ -234,9 +267,27 @@ Book {book.title}
 
 </div>
 
-<button class="btn share-btn">
+<button
+    type="button"
+    className="btn share-btn"
+    onClick={() => {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).catch(() => {});
+        } else {
+            const el = document.createElement("textarea");
+            el.value = url;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand("copy");
+            document.body.removeChild(el);
+        }
+        toast.success("Link copied!");
+    }}
+    title="Copy book link"
+>
 
-<i class="bi bi-share"></i>
+<i className="bi bi-share me-1"></i>
 
 Share
 
@@ -311,27 +362,34 @@ Nominee for Readers' Favorite Romance (2024)
 
 </p>
 
-<a href="#" class="show-more">
+<button
+    type="button"
+    className="btn p-0 border-0 bg-transparent show-more"
+    onClick={() => setShowSimilar((prev) => !prev)}
+>
 
-Show More
+{showSimilar ? "Show Less" : "Show More Like This"}
 
-<i class="bi bi-chevron-down"></i>
+<i className={`bi ${showSimilar ? "bi-chevron-up" : "bi-chevron-down"} ms-1`}></i>
 
-</a>
+</button>
 
 </div>
 
 
 
+{book.categoryName && (
 <span className="genre-chip">
     {book.categoryName}
 </span>
+)}
 
 </div>
 
 
 
-<div className="row g-4">
+{showSimilar && (
+<div className="row g-4 mt-2">
 
     {
 
@@ -389,11 +447,13 @@ Show More
     }
 
 </div>
+)}
 
 </div>
 
 </div>
 </div>
+<Footer />
 </div>
 </div>
 

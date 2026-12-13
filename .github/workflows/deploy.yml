@@ -1,0 +1,122 @@
+name: Deploy Novelora (AWS Budget Edition)
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      upload_mysql:
+        description: "Pull & upload pinned mysql:8.4 (linux/arm64) image to S3 releases bucket"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: ap-south-1
+  AWS_ROLE_ARN: arn:aws:iam::649941508479:role/novelora-github-deploy
+  WEB_BUCKET: novelora-web-649941508479
+  RELEASES_BUCKET: novelora-releases-649941508479
+  CLOUDFRONT_DIST_ID: ENPVMPZAQ2Y0E
+
+jobs:
+  deploy-frontend:
+    name: Build & Deploy React Frontend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: novelora/package-lock.json
+
+      - name: Install dependencies & build
+        working-directory: novelora
+        run: |
+          npm ci
+          CI=false npm run build
+
+      - name: Assume AWS role via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Sync build to private S3 web bucket
+        run: aws s3 sync novelora/build "s3://${{ env.WEB_BUCKET }}" --delete
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ env.CLOUDFRONT_DIST_ID }}" \
+            --paths "/*"
+
+  build-backend-release:
+    name: Build & Upload Backend ARM64 Image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up QEMU & Docker Buildx
+        uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build linux/arm64 Spring Boot Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: NoveloraSpring/NoveloraAPI
+          platforms: linux/arm64
+          load: true
+          tags: novelora-api:${{ github.sha }}
+
+      - name: Export & compress image
+        run: |
+          mkdir -p artifacts
+          docker save "novelora-api:${{ github.sha }}" | gzip > "artifacts/${{ github.sha }}.tar.gz"
+          echo "${{ github.sha }}" > artifacts/api-latest
+
+      - name: Assume AWS role via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Upload release & LATEST pointer to S3
+        run: |
+          aws s3 cp "artifacts/${{ github.sha }}.tar.gz" "s3://${{ env.RELEASES_BUCKET }}/api/${{ github.sha }}.tar.gz"
+          aws s3 cp artifacts/api-latest "s3://${{ env.RELEASES_BUCKET }}/pointers/api-latest"
+
+  upload-mysql-base:
+    name: Upload Pinned MySQL 8.4 ARM64 Image
+    if: github.event_name == 'workflow_dispatch' && inputs.upload_mysql == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up QEMU & Docker Buildx
+        uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Pull & save mysql:8.4 (linux/arm64)
+        run: |
+          docker pull --platform linux/arm64 mysql:8.4
+          docker save mysql:8.4 | gzip > mysql-8.4-arm64.tar.gz
+
+      - name: Assume AWS role via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Upload MySQL base image to S3 releases bucket
+        run: |
+          aws s3 cp mysql-8.4-arm64.tar.gz "s3://${{ env.RELEASES_BUCKET }}/mysql/mysql-8.4-arm64.tar.gz"

@@ -1,4 +1,5 @@
 import '../assets/Css/ManageBook.css';
+import { API_BASE_URL } from "../config/api";
 import Sidebar from '../Components/SideBar';
 import SearchBar from '../Components/SearchBar';
 import { useEffect, useState } from 'react';
@@ -21,7 +22,7 @@ function ManageBooks () {
 
     const getCategories = async()=>{
         try{
-            const response=await axios.get("http://localhost:8080/categories");
+            const response=await axios.get(`${API_BASE_URL}/categories`);
             setCategories(response.data);
         }
         catch(error){
@@ -31,7 +32,7 @@ function ManageBooks () {
     const[books,setBooks] = useState([]);
     const getBooks = async()=>{
         try{
-            const response = await axios.get("http://localhost:8080/books");
+            const response = await axios.get(`${API_BASE_URL}/books`);
             setBooks(response.data);
             console.log(response.data);
         }
@@ -53,6 +54,7 @@ function ManageBooks () {
         price : "",
         imageUrl : "",
         categoryId : "",
+        bookTypeId : 1,
         stockQuantity: "",
 
     });
@@ -66,6 +68,7 @@ function ManageBooks () {
             language:book.language,
             description:book.description,
             categoryId:book.categoryId,
+            bookTypeId:book.bookTypeId || 1,
             imageUrl:book.imageUrl,
             price:book.price,
             stockQuantity:book.stockQuantity
@@ -75,12 +78,11 @@ function ManageBooks () {
 
     const updateBook = async () =>{
         try{
-            const response = await axios.post("http://localhost:8080/updatebook",editbook);
+            const response = await axios.post(`${API_BASE_URL}/updatebook`,editbook);
             if (response.data ==="Book updates successfully"){
                 await getBooks();
                 setShowEditModal(false);
-                toast.success(response.data);
-                toast.success("Book Updated")   
+                toast.success("Book Updated!");
             }
             else{
                 toast.error(response.data);
@@ -107,7 +109,7 @@ function ManageBooks () {
     try {
 
         const response = await axios.post(
-            "http://localhost:8080/deletebook",
+            `${API_BASE_URL}/deletebook`,
             {
                 bookId: bookId
             }
@@ -315,6 +317,19 @@ Add New Book
                                                 }
                                             </select>
                                             </div>
+                                        <div className='col-md-6 mb-3'>
+                                            <label>Book Type</label>
+                                            <select
+                                                className='form-select'
+                                                value={editbook.bookTypeId || 1}
+                                                onChange={(e) => setEditBook({ ...editbook, bookTypeId: Number(e.target.value) })}
+                                            >
+                                                <option value={1}>PaperBack</option>
+                                                <option value={2}>HardBack</option>
+                                                <option value={3}>Limited Edition</option>
+                                                <option value={4}>Sprayed Edges</option>
+                                            </select>
+                                        </div>
                                             <div className='col-md-6 mb-3'>
                                             <label>Publisher</label>
                                             <input className='form-control' value={editbook.publisher}

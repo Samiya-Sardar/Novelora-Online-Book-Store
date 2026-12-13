@@ -1,24 +1,35 @@
 import "../assets/Css/BookCatalog.css";
+import { API_BASE_URL } from "../config/api";
 import UserSideBar from "../Components/UserSideBar";
 import SearchBar from "../Components/SearchBar";
+import Footer from "../Components/Footer";
 import { useState, useEffect } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { toast } from "react-toastify";
 
 function BookCatalog() {
     const [books, setBooks] = useState([]);
+    const [wishlistBookIds, setWishlistBookIds] = useState([]);
     const [search,setSearch]=useState("");
     const [categories,setCategories]=useState([]);
     const [selectedCategory, setSelectedCategory] = useState("");
+    const [bookTypes, setBookTypes] = useState([
+        { bookTypeId: 1, bookTypeName: "PaperBack" },
+        { bookTypeId: 2, bookTypeName: "HardBack" },
+        { bookTypeId: 3, bookTypeName: "Limited Edition" },
+        { bookTypeId: 4, bookTypeName: "Sprayed Edges" }
+    ]);
+    const [selectedBookType, setSelectedBookType] = useState("");
     const navigate = useNavigate();
+    const location = useLocation();
     const totalBooks=books.length;
     const getCategories = async () => {
 
     try {
 
         const response = await axios.get(
-            "http://localhost:8080/categories"
+            `${API_BASE_URL}/categories`
         );
 
         setCategories(response.data);
@@ -41,7 +52,7 @@ function BookCatalog() {
     try{
 
         const response = await axios.get(
-            "http://localhost:8080/books"
+            `${API_BASE_URL}/books`
         );
 
         setBooks(response.data);
@@ -56,38 +67,51 @@ function BookCatalog() {
 };
 
 const addToCart = async (bookId) => {
-
-    try{
-
-        const loggedInUser = JSON.parse(
-            localStorage.getItem("user")
-        );
+    try {
+        const loggedInUser = JSON.parse(localStorage.getItem("user"));
+        if (!loggedInUser || !loggedInUser.userId) {
+            toast.warning("Please login to add books to cart");
+            navigate("/login");
+            return;
+        }
 
         const response = await axios.post(
-
-            "http://localhost:8080/addtocart",
-
+            `${API_BASE_URL}/addtocart`,
             {
-
                 userId: loggedInUser.userId,
-
                 bookId: bookId
-
             }
-
         );
 
-        toast.success(response.data.message);
-
+        toast.success(response.data?.message || "Book added to cart successfully!");
     }
     catch(error){
-
         console.log(error);
-
-        toast.error("Unable to add book");
-
+        toast.error("Unable to add book to cart");
     }
+};
 
+const addToWishlist = async (bookId) => {
+    try {
+        const loggedInUser = JSON.parse(localStorage.getItem("user"));
+        if (!loggedInUser || !loggedInUser.userId) {
+            toast.warning("Please login to add to wishlist");
+            navigate("/login");
+            return;
+        }
+
+        const response = await axios.post(`${API_BASE_URL}/wishlist/add`, {
+            userId: loggedInUser.userId,
+            bookId: bookId
+        });
+
+        setWishlistBookIds((prev) => (prev.includes(bookId) ? prev : [...prev, bookId]));
+        toast.success(response.data?.message || "Book added to your wishlist");
+    }
+    catch (error) {
+        console.log(error);
+        toast.error("Unable to add book to wishlist");
+    }
 };
 
 const filteredBooks = books.filter((book) => {
@@ -96,20 +120,18 @@ const filteredBooks = books.filter((book) => {
         selectedCategory === "" ||
         book.categoryId === Number(selectedCategory);
 
-    const keyword = search.toLowerCase();
+    const matchesBookType =
+        selectedBookType === "" ||
+        Number(book.bookTypeId ?? 1) === Number(selectedBookType);
+
+    const keyword = search.trim().toLowerCase();
 
     const matchesSearch =
+        [book.title, book.author, book.publisher, book.language]
+            .filter(Boolean)
+            .some(value => String(value).toLowerCase().includes(keyword));
 
-        book.title.toLowerCase().includes(keyword) ||
-
-        book.author.toLowerCase().includes(keyword) ||
-
-        book.publisher.toLowerCase().includes(keyword) ||
-
-
-        book.language.toLowerCase().includes(keyword);
-
-    return matchesCategory && matchesSearch;
+    return matchesCategory && matchesBookType && matchesSearch;
 
 });
 
@@ -118,7 +140,27 @@ useEffect(()=>{
     getBooks();
     getCategories();
 
-},[]);
+    axios.get(`${API_BASE_URL}/book-types`)
+        .then((res) => {
+            if (Array.isArray(res.data) && res.data.length > 0) {
+                setBookTypes(res.data);
+            }
+        })
+        .catch(() => { /* keep default bookTypes fallback */ });
+
+    const loggedInUser = JSON.parse(localStorage.getItem("user"));
+    if (loggedInUser && loggedInUser.userId) {
+        axios.get(`${API_BASE_URL}/wishlist/${loggedInUser.userId}`)
+            .then((res) => setWishlistBookIds((res.data || []).map((item) => item.bookId)))
+            .catch((err) => console.log(err));
+    }
+
+    // Pre-fill search from URL query param e.g. /bookcatalog?search=harry
+    const params = new URLSearchParams(location.search);
+    const q = params.get("search");
+    if (q) setSearch(q);
+
+},[location.search]);
 
     return (
 
@@ -212,7 +254,26 @@ useEffect(()=>{
 
                                 </div>
 
-                            
+                                <div className="col-lg-3">
+
+                                    <label>
+                                        Book Type
+                                    </label>
+
+                                    <select
+                                        className="form-select"
+                                        value={selectedBookType}
+                                        onChange={(e) => setSelectedBookType(e.target.value)}
+                                    >
+                                        <option value="">All Book Types</option>
+                                        {bookTypes.map((bt) => (
+                                            <option key={bt.bookTypeId} value={bt.bookTypeId}>
+                                                {bt.bookTypeName}
+                                            </option>
+                                        ))}
+                                    </select>
+
+                                </div>
 
                             </div>
 
@@ -227,7 +288,7 @@ useEffect(()=>{
 filteredBooks.map((book)=>(
 
 <div
-className="col-lg-4 col-md-6"
+className="col-lg-3 col-md-6"
 key={book.bookId}
 >
 
@@ -240,10 +301,12 @@ src={book.imageUrl}
 alt={book.title}
 />
 
-<button className="wishlist-button">
-
-<i className="bi bi-heart"></i>
-
+<button
+    className={`wishlist-button ${wishlistBookIds.includes(book.bookId) ? "wishlisted" : ""}`}
+    onClick={() => addToWishlist(book.bookId)}
+    title={wishlistBookIds.includes(book.bookId) ? "Added to Wishlist" : "Add to Wishlist"}
+>
+<i className={`bi ${wishlistBookIds.includes(book.bookId) ? "bi-heart-fill" : "bi-heart"}`}></i>
 </button>
 
 </div>
@@ -357,6 +420,8 @@ book.stockQuantity>0
                        
 
                     </div>
+
+                    <Footer />
 
                 </div>
 

@@ -3,7 +3,10 @@ package com.novelora.NoveloraAPI.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import java.io.File;
 
 @Configuration
 public class CorsConfig {
@@ -18,8 +21,16 @@ public class CorsConfig {
 
                 registry.addMapping("/**")
                         .allowedOrigins("http://localhost:3000")
-                        .allowedMethods("GET", "POST", "PUT", "DELETE");
+                        .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS");
 
+            }
+
+            @Override
+            public void addResourceHandlers(ResourceHandlerRegistry registry) {
+                File uploadDir = new File("uploads");
+                String uploadPath = uploadDir.toURI().toString();
+                registry.addResourceHandler("/uploads/**")
+                        .addResourceLocations(uploadPath);
             }
 
         };

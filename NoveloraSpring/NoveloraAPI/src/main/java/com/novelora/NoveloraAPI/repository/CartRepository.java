@@ -32,7 +32,14 @@ public class CartRepository {
 
         response.setUserId(cartDTO.getUserId());
         response.setBookId(cartDTO.getBookId());
-        response.setMessage((String) out.get("p_message"));
+        String msg = (String) out.get("p_message");
+        if (msg == null) {
+            msg = (String) out.get("P_MESSAGE");
+        }
+        if (msg == null) {
+            msg = "Book added to cart";
+        }
+        response.setMessage(msg);
 
         return response;
     }

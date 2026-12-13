@@ -28,14 +28,14 @@
     align-items:center;
     gap:25px;
 
-    box-shadow:0 10px 25px rgba(143,121,217,.08);
+    box-shadow:0 10px 25px rgba(169,205,190,.08);
 
     transition:.3s;
 }
 
 .cart-card:hover{
     transform:translateY(-6px);
-    box-shadow:0 16px 35px rgba(143,121,217,.15);
+    box-shadow:0 16px 35px rgba(169,205,190,.15);
 }
 
 /* ===========================
@@ -94,14 +94,14 @@
     border:none;
     border-radius:10px;
 
-    background:#DCCEF7;
-    color:#8F79D9;
+    background:#E5F0EA;
+    color:#A9CDBE;
 
     transition:.3s;
 }
 
 .quantity-box button:hover{
-    background:#8F79D9;
+    background:#A9CDBE;
     color:white;
 }
 
@@ -138,12 +138,12 @@
 .wishlist-btn{
 
     background:#F5EEFF;
-    color:#8F79D9;
+    color:#A9CDBE;
 }
 
 .wishlist-btn:hover{
 
-    background:#8F79D9;
+    background:#A9CDBE;
     color:white;
 }
 
@@ -173,7 +173,7 @@
 
     padding:30px;
 
-    box-shadow:0 12px 28px rgba(143,121,217,.08);
+    box-shadow:0 12px 28px rgba(169,205,190,.08);
 
     position:sticky;
 
@@ -242,7 +242,7 @@
 
     font-weight:600;
 
-    background:#8F79D9;
+    background:#A9CDBE;
 
     color:white;
 
@@ -251,11 +251,11 @@
 
 .payment-btn:hover{
 
-    background:#A993E8;
+    background:#F2B53A;
 
     transform:translateY(-3px);
 
-    box-shadow:0 12px 25px rgba(143,121,217,.30);
+    box-shadow:0 12px 25px rgba(169,205,190,.30);
 }
 
 /* ===========================

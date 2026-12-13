@@ -1,23 +1,37 @@
 import '../assets/Css/Login.css';
+import { API_BASE_URL } from "../config/api";
 import { Link } from 'react-router-dom';
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function Login(){
     const [user,setUser]=useState({
         username:"",
         password:""
     });
+    const [showPassword, setShowPassword] = useState(false);
     const navigate=useNavigate();
+
+    useEffect(() => {
+        const loggedInUser = JSON.parse(localStorage.getItem("user"));
+        if (loggedInUser && loggedInUser.userId) {
+            if (loggedInUser.role === "Admin") {
+                navigate("/admin", { replace: true });
+            } else {
+                navigate("/user", { replace: true });
+            }
+        }
+    }, [navigate]);
     const loginUser=async(e)=>{
         e.preventDefault();
         try{
-            const response=await axios.post("http://localhost:8080/login",user);
+            const response=await axios.post(`${API_BASE_URL}/login`,user);
             if(response.data.message==="SUCCESS"){
                 toast.success(
-                    "Welcome"+response.data.username +" to Novelora"
+                    `Welcome ${response.data.name || response.data.username} to Novelora!`,
+                    { autoClose: 4000 }
                 );
                 localStorage.setItem("user",JSON.stringify(response.data));
                 setTimeout(()=>{
@@ -27,7 +41,7 @@ function Login(){
                     else{
                         navigate("/user")
                     }
-                },2000);
+                },800);
             }
             else{
                 toast.error(response.data.message);
@@ -97,13 +111,23 @@ function Login(){
                                     Password
 
                                 </label>
-                                <input
-                                    type="password"
-                                    className="form-control"
-                                    placeholder="Enter Password"
-                                    required 
-                                    value={user.password}
-                                    onChange={(e)=> setUser({...user,password:e.target.value})}/>
+                                <div className="password-input-wrapper">
+                                    <input
+                                        type={showPassword ? "text" : "password"}
+                                        className="form-control"
+                                        placeholder="Enter Password"
+                                        required 
+                                        value={user.password}
+                                        onChange={(e)=> setUser({...user,password:e.target.value})}/>
+                                    <button
+                                        type="button"
+                                        className="password-toggle-btn"
+                                        onClick={() => setShowPassword((prev) => !prev)}
+                                        aria-label={showPassword ? "Hide password" : "Show password"}
+                                    >
+                                        <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
+                                    </button>
+                                </div>
 
                             </div>
 

@@ -32,6 +32,14 @@ public class UpdateBookRepo {
 				.addValue("p_stock_quantity", book.getStockQuantity())
 				
 				);
+
+		if (book.getBookTypeId() != null) {
+			jdbcTemplate.update(
+				"UPDATE books SET book_type_id = ? WHERE book_id = ?",
+				book.getBookTypeId(), book.getBookId()
+			);
+		}
+
 		return(String) result.get("p_message");
 	}
 

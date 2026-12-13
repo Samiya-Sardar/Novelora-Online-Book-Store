@@ -3,6 +3,7 @@ package com.novelora.NoveloraAPI.dto;
 public class PlaceOrderDTO {
 
     private Integer userId;
+    private Integer addressId;
 
     private String fullName;
 
@@ -27,6 +28,8 @@ public class PlaceOrderDTO {
     private Double shippingCharge;
 
     private Double totalAmount;
+    private Integer offersUsed;
+    private String offerCode;
 
     private String message;
 
@@ -37,6 +40,10 @@ public class PlaceOrderDTO {
     public void setUserId(Integer userId) {
         this.userId = userId;
     }
+
+    public Integer getAddressId() { return addressId; }
+
+    public void setAddressId(Integer addressId) { this.addressId = addressId; }
 
     public String getFullName() {
         return fullName;
@@ -133,6 +140,14 @@ public class PlaceOrderDTO {
     public void setTotalAmount(Double totalAmount) {
         this.totalAmount = totalAmount;
     }
+
+    public Integer getOffersUsed() { return offersUsed; }
+
+    public void setOffersUsed(Integer offersUsed) { this.offersUsed = offersUsed; }
+
+    public String getOfferCode() { return offerCode; }
+
+    public void setOfferCode(String offerCode) { this.offerCode = offerCode; }
 
     public String getMessage() {
         return message;

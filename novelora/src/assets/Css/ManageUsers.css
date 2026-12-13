@@ -43,7 +43,7 @@
 
 .add-user-btn{
 
-    background:#8F79D9;
+    background:#A9CDBE;
 
     border:none;
 
@@ -57,7 +57,7 @@
 
     transition:.3s;
 
-    box-shadow:0 10px 25px rgba(143,121,217,.18);
+    box-shadow:0 10px 25px rgba(169,205,190,.18);
 
 }
 
@@ -67,7 +67,7 @@
 
     transform:translateY(-2px);
 
-    box-shadow:0 15px 30px rgba(143,121,217,.25);
+    box-shadow:0 15px 30px rgba(169,205,190,.25);
 
 }
 
@@ -115,7 +115,7 @@
 
     border-color:#CDBAF7;
 
-    box-shadow:0 0 0 .2rem rgba(143,121,217,.12);
+    box-shadow:0 0 0 .2rem rgba(169,205,190,.12);
 
 }
 
@@ -322,17 +322,17 @@
 
 .user-table .btn:first-child{
 
-    color:#8F79D9;
+    color:#A9CDBE;
 
 }
 
 .user-table .btn:first-child:hover{
 
-    background:#8F79D9;
+    background:#A9CDBE;
 
     color:white;
 
-    box-shadow:0 10px 20px rgba(143,121,217,.25);
+    box-shadow:0 10px 20px rgba(169,205,190,.25);
 
 }
 
@@ -383,9 +383,9 @@
 
 .page-item.active .page-link{
 
-    background:#8F79D9;
+    background:#A9CDBE;
 
-    border-color:#8F79D9;
+    border-color:#A9CDBE;
 
     color:white;
 
@@ -395,7 +395,7 @@
 
     background:#F3EEFD;
 
-    color:#8F79D9;
+    color:#A9CDBE;
 
 }
 
@@ -449,7 +449,7 @@
 
 .user-table:hover{
 
-    box-shadow:0 16px 40px rgba(143,121,217,.12);
+    box-shadow:0 16px 40px rgba(169,205,190,.12);
 
 }
 

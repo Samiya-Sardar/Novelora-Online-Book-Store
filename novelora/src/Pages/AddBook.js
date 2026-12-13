@@ -1,4 +1,5 @@
 import '../assets/Css/AddBook.css';
+import { API_BASE_URL } from "../config/api";
 import SearchBar from '../Components/SearchBar';
 import Sidebar from '../Components/SideBar';
 import { useEffect, useState } from 'react';
@@ -9,12 +10,25 @@ import "react-toastify/dist/ReactToastify.css";
 function AddBook (){
           const [isSidebarOpen, setIsSidebarOpen] = useState(true);
           const[categories,setCategories]= useState([]);
+          const[bookTypes, setBookTypes] = useState([
+            { bookTypeId: 1, bookTypeName: "PaperBack" },
+            { bookTypeId: 2, bookTypeName: "HardBack" },
+            { bookTypeId: 3, bookTypeName: "Limited Edition" },
+            { bookTypeId: 4, bookTypeName: "Sprayed Edges" }
+          ]);
           useEffect(()=>{
             getCategories();
+            axios.get(`${API_BASE_URL}/book-types`)
+              .then((res) => {
+                if (Array.isArray(res.data) && res.data.length > 0) {
+                  setBookTypes(res.data);
+                }
+              })
+              .catch(() => {});
           },[]);
           const getCategories = async()=>{
             try{
-                const response= await axios.get("http://localhost:8080/categories");
+                const response= await axios.get(`${API_BASE_URL}/categories`);
                 setCategories(response.data);
 
             }
@@ -27,6 +41,7 @@ function AddBook (){
             author:"",
             description:"",
             categoryId:"",
+            bookTypeId: 1,
             publisher:"",
             language:"",
             publicationYear:"",
@@ -54,7 +69,7 @@ function AddBook (){
             return;
         }
         try{
-            const response= await axios.post("http://localhost:8080/addbook",book);
+            const response= await axios.post(`${API_BASE_URL}/addbook`,book);
             toast.success("Book Added Successfully!!")
             if(response.data==="Book Added Successfully"){
                 
@@ -92,7 +107,7 @@ function AddBook (){
                 <Sidebar
         isSidebarOpen={isSidebarOpen}
         toggleSidebar={toggleSidebar}
-        activePage="book"
+        activePage="addbook"
     />
    <div
     className={
@@ -145,6 +160,21 @@ function AddBook (){
         }
         </select>
         
+</div>
+
+<div className="col-md-6 mb-4">
+<label className="form-label">Book Type</label>
+<select
+    className="form-select"
+    value={book.bookTypeId}
+    onChange={(e) => setBook({ ...book, bookTypeId: Number(e.target.value) })}
+>
+    {bookTypes.map((bt) => (
+        <option key={bt.bookTypeId} value={bt.bookTypeId}>
+            {bt.bookTypeName}
+        </option>
+    ))}
+</select>
 </div>
 
 
@@ -258,7 +288,7 @@ onChange={(e)=> setBook({...book,publicationYear:e.target.value})}/>
         <img
             id="previewImage"
             src={
-                book.imageUrl ? book.imageUrl : "https://placehold.co/260x330?text=Book+Cover"
+                book.imageUrl ? book.imageUrl : "https://placehold.co/260x330/121E36/A9CDBE?text=Book+Cover"
             }
             className="img-fluid rounded" />
 

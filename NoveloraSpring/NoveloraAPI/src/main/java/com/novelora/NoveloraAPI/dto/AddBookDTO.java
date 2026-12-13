@@ -5,6 +5,7 @@ public class AddBookDTO {
 	private String title;
 	private String author;
 	private Integer categoryId;
+	private Integer bookTypeId;
 	private String publisher;
 	private Integer publicationYear;
 	private String description;
@@ -35,6 +36,12 @@ public class AddBookDTO {
 	}
 	public void setCategoryId(Integer categoryId) {
 		this.categoryId = categoryId;
+	}
+	public Integer getBookTypeId() {
+		return bookTypeId;
+	}
+	public void setBookTypeId(Integer bookTypeId) {
+		this.bookTypeId = bookTypeId;
 	}
 	public String getPublisher() {
 		return publisher;

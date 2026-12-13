@@ -71,7 +71,7 @@
 
     padding:22px;
 
-    box-shadow:0 10px 25px rgba(143,121,217,.08);
+    box-shadow:0 10px 25px rgba(169,205,190,.08);
 
     transition:.35s;
 
@@ -81,7 +81,7 @@
 
     transform:translateY(-5px);
 
-    box-shadow:0 20px 40px rgba(143,121,217,.15);
+    box-shadow:0 20px 40px rgba(169,205,190,.15);
 
 }
 
@@ -166,7 +166,7 @@
 
 .add-cart-btn{
 
-    background:linear-gradient(135deg,#8F79D9,#7357D1);
+    background:linear-gradient(135deg,#A9CDBE,#A9CDBE);
 
     color:white;
 
@@ -188,7 +188,7 @@
 
     transform:translateY(-3px);
 
-    box-shadow:0 15px 30px rgba(143,121,217,.28);
+    box-shadow:0 15px 30px rgba(169,205,190,.28);
 
 }
 
@@ -196,7 +196,7 @@
 
     background:#F5F1FE;
 
-    color:#7357D1;
+    color:#A9CDBE;
 
     border:2px solid #DDD1FA;
 
@@ -212,7 +212,7 @@
 
 .wishlist-btn:hover{
 
-    background:#8F79D9;
+    background:#A9CDBE;
 
     color:white;
 
@@ -224,7 +224,7 @@
 
     border:2px solid #DDD1FA;
 
-    color:#7357D1;
+    color:#A9CDBE;
 
     border-radius:14px;
 
@@ -270,7 +270,7 @@
 
     padding:35px;
 
-    box-shadow:0 12px 30px rgba(143,121,217,.08);
+    box-shadow:0 12px 30px rgba(169,205,190,.08);
 
     transition:.35s;
 
@@ -278,7 +278,7 @@
 
 .book-detail-card:hover{
 
-    box-shadow:0 20px 45px rgba(143,121,217,.15);
+    box-shadow:0 20px 45px rgba(169,205,190,.15);
 
 }
 
@@ -289,7 +289,7 @@
 
 .book-id{
 
-    color:#8F79D9;
+    color:#A9CDBE;
 
     font-size:15px;
 
@@ -333,7 +333,7 @@
 
 .author-name i{
 
-    color:#8F79D9;
+    color:#A9CDBE;
 
     margin-left:6px;
 
@@ -350,7 +350,7 @@
 
     background:#FAF8FF;
 
-    color:#7357D1;
+    color:#A9CDBE;
 
     border-radius:14px;
 
@@ -364,7 +364,7 @@
 
 .share-btn:hover{
 
-    background:#8F79D9;
+    background:#A9CDBE;
 
     color:white;
 
@@ -449,7 +449,7 @@
 
     background:#EEE8FD;
 
-    color:#7357D1;
+    color:#A9CDBE;
 
     padding:8px 18px;
 
@@ -499,7 +499,7 @@
 
 .show-more{
 
-    color:#8F79D9;
+    color:#A9CDBE;
 
     text-decoration:none;
 
@@ -511,7 +511,7 @@
 
 .show-more:hover{
 
-    color:#7357D1;
+    color:#A9CDBE;
 
 }
 
@@ -550,7 +550,7 @@
 
     background:#F3EEFD;
 
-    color:#7357D1;
+    color:#A9CDBE;
 
     border:1px solid #DDD1FA;
 
@@ -568,7 +568,7 @@
 
 .genre-chip:hover{
 
-    background:#8F79D9;
+    background:#A9CDBE;
 
     color:white;
 
@@ -578,7 +578,7 @@
 
 .more-link{
 
-    color:#8F79D9;
+    color:#A9CDBE;
 
     text-decoration:none;
 
@@ -615,7 +615,7 @@
 
 .similar-books a{
 
-    color:#8F79D9;
+    color:#A9CDBE;
 
     text-decoration:none;
 
@@ -650,7 +650,7 @@
 
     height:100%;
 
-    box-shadow:0 10px 20px rgba(143,121,217,.08);
+    box-shadow:0 10px 20px rgba(169,205,190,.08);
 
 }
 
@@ -658,7 +658,7 @@
 
     transform:translateY(-8px);
 
-    box-shadow:0 20px 40px rgba(143,121,217,.15);
+    box-shadow:0 20px 40px rgba(169,205,190,.15);
 
 }
 
@@ -770,7 +770,7 @@
 
     height:4px;
 
-    background:linear-gradient(90deg,#8F79D9,#C7B5F7);
+    background:linear-gradient(90deg,#A9CDBE,#E5F0EA);
 
     opacity:0;
 
@@ -792,7 +792,7 @@
 
 .similar-book-card:hover h6{
 
-    color:#7357D1;
+    color:#A9CDBE;
 
 }
 /*==========================================
@@ -1044,7 +1044,7 @@
 
 ::-webkit-scrollbar-thumb:hover{
 
-    background:#A88BEF;
+    background:#A9CDBE;
 
 }
 
@@ -1108,7 +1108,7 @@ a:hover{
 .similar-book-card{
 
     box-shadow:
-        0 10px 30px rgba(143,121,217,.08);
+        0 10px 30px rgba(169,205,190,.08);
 
 }
 
@@ -1117,7 +1117,7 @@ a:hover{
 .similar-book-card:hover{
 
     box-shadow:
-        0 20px 45px rgba(143,121,217,.18);
+        0 20px 45px rgba(169,205,190,.18);
 
 }
 
@@ -1135,7 +1135,7 @@ a:hover{
 
 .genre-chip:hover{
 
-    box-shadow:0 8px 18px rgba(143,121,217,.18);
+    box-shadow:0 8px 18px rgba(169,205,190,.18);
 
 }
 
@@ -1147,13 +1147,13 @@ a:hover{
 
 .wishlist-btn:hover{
 
-    border-color:#8F79D9;
+    border-color:#A9CDBE;
 
 }
 
 .review-btn:hover{
 
-    border-color:#8F79D9;
+    border-color:#A9CDBE;
 
 }
 

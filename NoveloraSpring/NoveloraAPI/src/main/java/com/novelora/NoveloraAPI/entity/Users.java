@@ -22,11 +22,18 @@ public class Users {
 	@Column(name="password")
 	private String password;
 	
-	@Column(name="role")
+	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinColumn(name="user_role_id")
+	private UserRole userRole;
+
+	@Transient
 	private String role;
 	
 	@Column(name="created_at")
 	private LocalDateTime created_at;
+
+	@Column(name="profile_pic_url")
+	private String profilePicUrl;
 
 	public Integer getUserId() {
 		return userId;
@@ -68,7 +75,18 @@ public class Users {
 		this.password = password;
 	}
 
+	public UserRole getUserRole() {
+		return userRole;
+	}
+
+	public void setUserRole(UserRole userRole) {
+		this.userRole = userRole;
+	}
+
 	public String getRole() {
+		if (userRole != null && userRole.getRoleName() != null) {
+			return userRole.getRoleName();
+		}
 		return role;
 	}
 
@@ -82,6 +100,14 @@ public class Users {
 
 	public void setCreated_at(LocalDateTime created_at) {
 		this.created_at = created_at;
+	}
+
+	public String getProfilePicUrl() {
+		return profilePicUrl;
+	}
+
+	public void setProfilePicUrl(String profilePicUrl) {
+		this.profilePicUrl = profilePicUrl;
 	}
 	
 }

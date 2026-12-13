@@ -38,7 +38,7 @@
 
     border:1px solid #EFE9FF;
 
-    box-shadow:0 10px 25px rgba(143,121,217,.08);
+    box-shadow:0 10px 25px rgba(169,205,190,.08);
 
     transition:.3s;
 
@@ -48,7 +48,7 @@
 
     transform:translateY(-4px);
 
-    box-shadow:0 18px 35px rgba(143,121,217,.15);
+    box-shadow:0 18px 35px rgba(169,205,190,.15);
 
 }
 
@@ -124,7 +124,7 @@
 
 .order-info i{
 
-    color:#8F79D9;
+    color:#A9CDBE;
 
 }
 
@@ -217,7 +217,7 @@
 
     border-radius:12px;
 
-    background:#8F79D9;
+    background:#A9CDBE;
 
     color:#fff;
 
@@ -231,7 +231,7 @@
 
 .view-btn:hover{
 
-    background:#7861CF;
+    background:#477A68;
 
     transform:translateY(-2px);
 
@@ -243,13 +243,13 @@
 
     padding:11px;
 
-    border:2px solid #8F79D9;
+    border:2px solid #A9CDBE;
 
     border-radius:12px;
 
     background:#fff;
 
-    color:#8F79D9;
+    color:#A9CDBE;
 
     font-weight:600;
 
@@ -259,7 +259,7 @@
 
 .buy-again-btn:hover{
 
-    background:#8F79D9;
+    background:#A9CDBE;
 
     color:#fff;
 
@@ -374,6 +374,6 @@
 
 ::-webkit-scrollbar-thumb:hover{
 
-    background:#8F79D9;
+    background:#A9CDBE;
 
 }

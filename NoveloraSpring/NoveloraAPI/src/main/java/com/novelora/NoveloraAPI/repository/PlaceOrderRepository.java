@@ -25,27 +25,21 @@ public class PlaceOrderRepository {
 
                         new SqlParameter("p_user_id", Types.INTEGER),
 
-                        new SqlParameter("p_full_name", Types.VARCHAR),
+                        new SqlParameter("p_address_id", Types.INTEGER),
 
                         new SqlParameter("p_email", Types.VARCHAR),
 
                         new SqlParameter("p_phone", Types.VARCHAR),
 
-                        new SqlParameter("p_house_no", Types.VARCHAR),
-
-                        new SqlParameter("p_street", Types.VARCHAR),
-
-                        new SqlParameter("p_city", Types.VARCHAR),
-
-                        new SqlParameter("p_state", Types.VARCHAR),
-
-                        new SqlParameter("p_pincode", Types.VARCHAR),
-
                         new SqlParameter("p_payment_method", Types.VARCHAR),
 
                         new SqlParameter("p_subtotal", Types.DOUBLE),
 
-                        new SqlParameter("p_shipping_charge", Types.DOUBLE),
+                        new SqlParameter("p_shipping_charges", Types.DOUBLE),
+
+                        new SqlParameter("p_offers_used", Types.TINYINT),
+
+                        new SqlParameter("p_offer_code", Types.VARCHAR),
 
                         new SqlParameter("p_total_amount", Types.DOUBLE)
 
@@ -55,27 +49,21 @@ public class PlaceOrderRepository {
 
                 request.getUserId(),
 
-                request.getFullName(),
+                request.getAddressId(),
 
                 request.getEmail(),
 
                 request.getPhone(),
-
-                request.getHouseNo(),
-
-                request.getStreet(),
-
-                request.getCity(),
-
-                request.getState(),
-
-                request.getPincode(),
 
                 request.getPaymentMethod(),
 
                 request.getSubtotal(),
 
                 request.getShippingCharge(),
+
+                request.getOffersUsed() == null ? 0 : request.getOffersUsed(),
+
+                request.getOfferCode(),
 
                 request.getTotalAmount()
 

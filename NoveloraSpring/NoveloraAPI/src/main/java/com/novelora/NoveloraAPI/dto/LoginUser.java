@@ -5,6 +5,7 @@ public class LoginUser {
 	private String password;
 	private String name;
 	private String email;
+	private String profilePicUrl;
 	private String role;
 	private String message;
 	private Integer userId;
@@ -49,6 +50,14 @@ public class LoginUser {
 	}
 	public void setEmail(String email) {
 		this.email = email;
+	}
+
+	public String getProfilePicUrl() {
+		return profilePicUrl;
+	}
+
+	public void setProfilePicUrl(String profilePicUrl) {
+		this.profilePicUrl = profilePicUrl;
 	}
 	
 

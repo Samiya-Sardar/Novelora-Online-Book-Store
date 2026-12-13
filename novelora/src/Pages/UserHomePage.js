@@ -1,10 +1,14 @@
 import '../assets/Css/UserHomePage.css';
-import '../assets/Images/img1.jpeg';
-import { useState, useEffect } from 'react';
+import { API_BASE_URL } from "../config/api";
+import hero1Img from '../assets/Images/hero1.jpg';
+import hero2Img from '../assets/Images/hero2.jpg';
+import hero3Img from '../assets/Images/hero3.jpg';
+import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import UserSideBar from '../Components/UserSideBar';
 import SearchBar from '../Components/SearchBar';
+import Footer from '../Components/Footer';
 import { toast } from 'react-toastify';
 
 function UserHomePage (){
@@ -16,10 +20,66 @@ function UserHomePage (){
     
     }
         const navigate=useNavigate();
+    const sliderRef = useRef(null);
     const [books,setBooks]=useState([]);
+    const [wishlistBookIds, setWishlistBookIds] = useState([]);
+    const [activeSlide, setActiveSlide] = useState(0);
+    const [isHeroPaused, setIsHeroPaused] = useState(false);
+
+    const heroSlides = [
+        {
+            eyebrow: "BEYOND PAGES, BEYOND TIME",
+            titleLine1: "Timeless Stories.",
+            titleLine2: "Infinite",
+            highlight: "Imagination.",
+            subtitle: "Discover books that inspire, entertain and stay with you forever.",
+            cta: "Explore Now →",
+            image: hero1Img,
+            alt: "Ornate indigo and gold hardcover books"
+        },
+        {
+            eyebrow: "CURATED FOR EVERY READER",
+            titleLine1: "Read Deeply.",
+            titleLine2: "Dream",
+            highlight: "Boundlessly.",
+            subtitle: "Explore handpicked fiction, fantasy, and collector editions crafted to stay on your shelf.",
+            cta: "Shop Now →",
+            image: hero2Img,
+            alt: "Open hardcover book with golden stars and celadon light"
+        },
+        {
+            eyebrow: "LIMITED & COLLECTOR EDITIONS",
+            titleLine1: "Every Book",
+            titleLine2: "Holds A",
+            highlight: "Universe.",
+            subtitle: "From sprayed-edge hardbacks to bestselling paperbacks, find your next favourite story.",
+            cta: "Browse Catalog →",
+            image: hero3Img,
+            alt: "Stack of collector edition books with sprayed edges"
+        }
+    ];
+
+    useEffect(() => {
+        if (isHeroPaused) return;
+        const timer = setInterval(() => {
+            setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+        }, 8000);
+        return () => clearInterval(timer);
+    }, [heroSlides.length, isHeroPaused]);
+
+    const getWishlistIds = async () => {
+        try {
+            const loggedInUser = JSON.parse(localStorage.getItem("user"));
+            if (!loggedInUser || !loggedInUser.userId) return;
+            const response = await axios.get(`${API_BASE_URL}/wishlist/${loggedInUser.userId}`);
+            setWishlistBookIds((response.data || []).map((item) => item.bookId));
+        } catch (error) {
+            console.log(error);
+        }
+    };
     const getBooks= async ()=>{
         try{
-            const response= await axios.get("http://localhost:8080/books")
+            const response= await axios.get(`${API_BASE_URL}/books`)
             setBooks(response.data);
         }
         catch(error){
@@ -28,39 +88,67 @@ function UserHomePage (){
     }
 
 const addToCart = async (bookId) => {
-
     try {
-
         const loggedInUser = JSON.parse(localStorage.getItem("user"));
+        if (!loggedInUser || !loggedInUser.userId) {
+            toast.warning("Please login to add books to cart");
+            navigate("/login");
+            return;
+        }
 
         const response = await axios.post(
-            "http://localhost:8080/addtocart",
+            `${API_BASE_URL}/addtocart`,
             {
                 userId: loggedInUser.userId,
                 bookId: bookId
             }
         );
 
-        toast.success(response.data.message);
-
+        toast.success(response.data?.message || "Book added to cart successfully!");
     }
     catch(error){
-
         console.log(error);
-
         toast.error("Unable to add book to cart");
-
     }
+};
 
+const addToWishlist = async (bookId) => {
+    try {
+        const loggedInUser = JSON.parse(localStorage.getItem("user"));
+        if (!loggedInUser || !loggedInUser.userId) {
+            toast.warning("Please login to add to wishlist");
+            navigate("/login");
+            return;
+        }
+
+        const response = await axios.post(`${API_BASE_URL}/wishlist/add`, {
+            userId: loggedInUser.userId,
+            bookId: bookId
+        });
+
+        setWishlistBookIds((prev) => (prev.includes(bookId) ? prev : [...prev, bookId]));
+        toast.success(response.data?.message || "Book added to your wishlist");
+    }
+    catch (error) {
+        console.log(error);
+        toast.error("Unable to add book to wishlist");
+    }
 };
 
     useEffect(()=>{
         getBooks();
+        getWishlistIds();
     },[])
 
     const latestBooks = [...books]
     .sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt))
-    .slice(0,6);
+    .slice(0,8);
+
+    const scrollRight = () => {
+        if (sliderRef.current) {
+            sliderRef.current.scrollBy({ left: 320, behavior: "smooth" });
+        }
+    };
 
     return(
         <div className='user-home-page'>
@@ -81,161 +169,88 @@ const addToCart = async (bookId) => {
     <div  id="main">
         
         <div className="container-fluid mt-4">
+    <div
+        id="heroCarousel"
+        className="novelora-hero-carousel"
+        onMouseEnter={() => setIsHeroPaused(true)}
+        onMouseLeave={() => setIsHeroPaused(false)}
+    >
 
-           <div className="container-fluid mt-4">
-    <div id="heroCarousel" className="carousel slide" data-bs-ride="carousel">
-
-
-        <div className="carousel-indicators">
-
-            <button type="button"
-                data-bs-target="#heroCarousel"
-                data-bs-slide-to="0"
-                className="active"></button>
-
-            <button type="button"
-                data-bs-target="#heroCarousel"
-                data-bs-slide-to="1"></button>
-
-            <button type="button"
-                data-bs-target="#heroCarousel"
-                data-bs-slide-to="2"></button>
-
+        <div className="novelora-hero-indicators">
+            {heroSlides.map((_, idx) => (
+                <button
+                    key={idx}
+                    type="button"
+                    aria-label={`Slide ${idx + 1}`}
+                    className={activeSlide === idx ? "active" : ""}
+                    onClick={() => setActiveSlide(idx)}
+                ></button>
+            ))}
         </div>
 
-        <div className="carousel-inner">
-            <div className="carousel-item active">
-                <div className="hero-banner">
-                    <div className="hero-text">
-                        <small>BEYOND PAGES, BEYOND TIME</small>
-                        <h1>
-                            Timeless Stories.
-                            <br />
-                            Infinite <span>Imagination.</span>
-                        </h1>
-                        <p>
-                            Discover books that inspire,
-                            entertain and stay with you forever.
-                        </p>
+        <div
+            className="novelora-hero-track"
+            style={{
+                transform: `translateX(-${activeSlide * 100}%)`
+            }}
+        >
+            {heroSlides.map((slide) => (
+                <div
+                    key={slide.eyebrow}
+                    className="novelora-hero-slide"
+                >
+                    <div className="hero-banner">
+                        <div className="hero-text">
+                            <small>{slide.eyebrow}</small>
+                            <h1>
+                                {slide.titleLine1}
+                                <br />
+                                {slide.titleLine2} <span>{slide.highlight}</span>
+                            </h1>
+                            <p>{slide.subtitle}</p>
 
-                        <button className="explore-btn">
-                            Explore Now →
-                        </button>
+                            <button
+                                type="button"
+                                className="explore-btn"
+                                onClick={() => navigate('/bookcatalog')}
+                            >
+                                {slide.cta}
+                            </button>
+                        </div>
 
+                        <div className="hero-image">
+                            <img
+                                src={slide.image}
+                                className="img-fluid"
+                                alt={slide.alt}
+                            />
+                        </div>
                     </div>
-
-                    <div className="hero-image">
-
-                        <img src="/img1.jpeg"
-                            className="img-fluid"
-                            alt="Books" />
-
-                    </div>
-
                 </div>
-
-            </div>
-
-            <div className="carousel-item">
-
-                <div className="hero-banner">
-
-                    <div className="hero-text">
-
-                        <small>DISCOVER NEW WORLDS</small>
-
-                        <h1>
-                            Read.
-                            <br />
-                            Dream.
-                            <br />
-                            Explore.
-                        </h1>
-
-                        <p>
-                            Thousands of books from every genre.
-                        </p>
-
-                        <button className="explore-btn">
-                            Shop Now →
-                        </button>
-
-                    </div>
-
-                    <div className="hero-image">
-
-                        <img src="images/banner2.png"
-                            className="img-fluid"
-                            alt="Books" />
-
-                    </div>
-
-                </div>
-
-            </div>
-
-         
-
-            <div className="carousel-item">
-
-                <div className="hero-banner">
-
-                    <div className="hero-text">
-
-                        <small>BEST SELLERS</small>
-
-                        <h1>
-                            Every Book
-                            <br />
-                            Has A Story
-                        </h1>
-
-                        <p>
-                            Find your next favourite book.
-                        </p>
-
-                        <button className="explore-btn">
-                            Browse →
-                        </button>
-
-                    </div>
-
-                    <div className="hero-image">
-
-                        <img src="images/banner3.png"
-                            className="img-fluid"
-                            alt="Books" />
-
-                    </div>
-
-                </div>
-
-            </div>
-
+            ))}
         </div>
 
-        <button className="carousel-control-prev"
+        <button
+            className="novelora-hero-arrow novelora-hero-prev"
             type="button"
-            data-bs-target="#heroCarousel"
-            data-bs-slide="prev">
-
-            <span className="carousel-control-prev-icon"></span>
-
+            aria-label="Previous slide"
+            onClick={() => setActiveSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)}
+        >
+            <i className="bi bi-chevron-left"></i>
         </button>
 
-        <button className="carousel-control-next"
+        <button
+            className="novelora-hero-arrow novelora-hero-next"
             type="button"
-            data-bs-target="#heroCarousel"
-            data-bs-slide="next">
-
-            <span className="carousel-control-next-icon"></span>
-
+            aria-label="Next slide"
+            onClick={() => setActiveSlide((prev) => (prev + 1) % heroSlides.length)}
+        >
+            <i className="bi bi-chevron-right"></i>
         </button>
 
     </div>
 
 </div>
-        </div>
 
 <div className="container-fluid mt-4">
     <div className="row g-3">
@@ -271,7 +286,7 @@ const addToCart = async (bookId) => {
         </div>
         <div className="col-lg col-md-3 col-6">
             <div className="category-card">
-                <i class="bi bi-person-arms-up"></i>
+                <i className="bi bi-person-arms-up"></i>
                 <p>Children's</p>
             </div>
         </div>
@@ -296,13 +311,14 @@ const addToCart = async (bookId) => {
 
         <h2 className="section-title">New Arrivals</h2>
 
-        <a href="#" className="view-all">
+        <Link to="/bookcatalog" className="view-all">
             View All <i className="bi bi-arrow-right"></i>
-        </a>
+        </Link>
 
     </div>
 
-   <div className="book-slider">
+   <div className="book-slider-wrapper">
+   <div className="book-slider" ref={sliderRef}>
 
 {
 latestBooks.map((book)=>(
@@ -319,10 +335,12 @@ src={book.imageUrl}
 alt={book.title}
 />
 
-<button className="wishlist">
-
-<i className="bi bi-heart"></i>
-
+<button
+    className={`wishlist ${wishlistBookIds.includes(book.bookId) ? "wishlisted" : ""}`}
+    onClick={() => addToWishlist(book.bookId)}
+    title={wishlistBookIds.includes(book.bookId) ? "Added to Wishlist" : "Add to Wishlist"}
+>
+<i className={`bi ${wishlistBookIds.includes(book.bookId) ? "bi-heart-fill" : "bi-heart"}`}></i>
 </button>
 
 </div>
@@ -371,6 +389,17 @@ alt={book.title}
 }
 
 </div>
+
+   <button
+       type="button"
+       className="slider-scroll-btn"
+       onClick={scrollRight}
+       aria-label="Scroll books right"
+       title="Scroll Right"
+   >
+       <i className="bi bi-arrow-right"></i>
+   </button>
+   </div>
 
 </div>
 
@@ -451,121 +480,7 @@ alt={book.title}
 </section>
     </div>
 
-
-<footer className="footer">
-
-    <div className="container">
-
-        <div className="row gy-4">
-
-    
-
-            <div className="col-lg-4">
-
-                <h2 className="footer-logo">
-                    NOVELORA
-                </h2>
-
-                <p className="footer-text">
-                    Beyond pages, beyond time. Discover bestselling books,
-                    timeless classNameics and stories that inspire readers around
-                    the world.
-                </p>
-
-                <div className="social-links">
-
-                    <a href="#"><i className="bi bi-facebook"></i></a>
-                    <a href="#"><i className="bi bi-instagram"></i></a>
-                    <a href="#"><i className="bi bi-twitter-x"></i></a>
-                    <a href="#"><i className="bi bi-youtube"></i></a>
-
-                </div>
-
-            </div>
-
-    
-
-            <div className="col-lg-2 col-md-6">
-
-                <h5>Quick Links</h5>
-
-                <ul className="footer-links">
-
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">Books</a></li>
-                    <li><a href="#">Authors</a></li>
-                    <li><a href="#">Categories</a></li>
-
-                </ul>
-
-            </div>
-
-        
-
-            <div className="col-lg-3 col-md-6">
-
-                <h5>Support</h5>
-
-                <ul className="footer-links">
-
-                    <li><a href="#">Help Center</a></li>
-                    <li><a href="#">Contact Us</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
-                    <li><a href="#">Terms & Conditions</a></li>
-
-                </ul>
-
-            </div>
-
-         
-
-            <div className="col-lg-3">
-
-                <h5>Newsletter</h5>
-
-                <p className="footer-text">
-                    Subscribe for new releases and exclusive offers.
-                </p>
-
-                <form className="newsletter">
-
-                    <input
-                        type="email"
-                        placeholder="Enter your email" />
-
-                    <button type="submit">
-                        Subscribe
-                    </button>
-
-                </form>
-
-            </div>
-
-        </div>
-
-        <hr />
-
-        <div className="footer-bottom">
-
-            <p>
-                © 2026 <strong>Novelora</strong>. All Rights Reserved.
-            </p>
-
-            <div>
-
-                <a href="#">Privacy</a>
-
-                <a href="#">Terms</a>
-
-                <a href="#">Cookies</a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</footer>
+    <Footer />
 </div>
 </div>
 </div>

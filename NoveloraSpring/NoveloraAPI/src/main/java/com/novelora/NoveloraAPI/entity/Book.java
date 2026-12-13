@@ -22,6 +22,9 @@ import jakarta.persistence.*;
 	    @Column(name="category_id")
 	    private Integer categoryId;
 
+	    @Column(name="book_type_id")
+	    private Integer bookTypeId;
+
 	    @Column(name="publisher")
 	    private String publisher;
 
@@ -82,6 +85,14 @@ import jakarta.persistence.*;
 
 		public void setCategoryId(Integer categoryId) {
 			this.categoryId = categoryId;
+		}
+
+		public Integer getBookTypeId() {
+			return bookTypeId;
+		}
+
+		public void setBookTypeId(Integer bookTypeId) {
+			this.bookTypeId = bookTypeId;
 		}
 
 		public String getPublisher() {

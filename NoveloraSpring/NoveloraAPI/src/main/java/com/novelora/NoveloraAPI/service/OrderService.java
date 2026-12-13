@@ -20,4 +20,12 @@ public class OrderService {
 
     }
 
+    public List<OrderDTO> getAdminOrders() {
+        return orderRepository.getAdminOrders();
+    }
+
+    public String updateOrderStatus(Integer orderId, Integer orderStatus) {
+        return orderRepository.updateOrderStatus(orderId, orderStatus);
+    }
+
 }
