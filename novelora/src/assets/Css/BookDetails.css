@@ -92,11 +92,11 @@
 
 .book-cover{
 
-    background:#FAF8FF;
+    background:transparent;
 
-    border-radius:18px;
+    border-radius:14px;
 
-    padding:18px;
+    padding:0;
 
     display:flex;
 
@@ -112,15 +112,15 @@
 
     width:100%;
 
-    max-width:220px;
+    max-width:240px;
 
-    height:330px;
+    height:340px;
 
-    object-fit:cover;
+    object-fit:contain;
 
     border-radius:12px;
 
-    box-shadow:0 12px 30px rgba(0,0,0,.15);
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
 
     transition:.35s;
 
@@ -673,7 +673,7 @@
 
     height:240px;
 
-    object-fit:cover;
+    object-fit:contain;
 
     border-radius:14px;
 

@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import UserSideBar from "../Components/UserSideBar";
 import SearchBar from "../Components/SearchBar";
 import Footer from "../Components/Footer";
+import MysticalLoader from "../Components/MysticalLoader";
 import "../assets/Css/MyProfile.css";
 import { isValidPhoneNumber } from "libphonenumber-js";
 import { COUNTRY_OPTIONS, getCountry, getStates, getCities, getDialCode } from "../data/locationData";
@@ -30,8 +31,11 @@ function MyProfile() {
         fullName: loggedInUser.name || "",
         email: loggedInUser.email || "",
         password: "",
+        confirmPassword: "",
         profilePicUrl: ""
     });
+    const [originalProfile, setOriginalProfile] = useState(null);
+    const [isEditingProfile, setIsEditingProfile] = useState(false);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const fileInputRef = useRef(null);
@@ -56,13 +60,16 @@ function MyProfile() {
         axios.get(`${API_BASE_URL}/profile/${loggedInUser.userId}`)
             .then(res => {
                 const d = res.data;
-                setProfile({
+                const loaded = {
                     username: d.username || "",
                     fullName: d.fullName || "",
                     email: d.email || "",
                     password: "",
+                    confirmPassword: "",
                     profilePicUrl: d.profilePicUrl || ""
-                });
+                };
+                setProfile(loaded);
+                setOriginalProfile(loaded);
             })
             .catch(() => toast.error("Failed to load profile"))
             .finally(() => setLoading(false));
@@ -83,6 +90,12 @@ function MyProfile() {
             toast.error("Username cannot be empty");
             return;
         }
+        if (profile.password || profile.confirmPassword) {
+            if (profile.password !== profile.confirmPassword) {
+                toast.error("New password and confirm password must match exactly");
+                return;
+            }
+        }
         setSaving(true);
         axios.put(`${API_BASE_URL}/profile/${loggedInUser.userId}`, {
             username: profile.username,
@@ -96,6 +109,10 @@ function MyProfile() {
                 toast.error(res.data.message);
             } else {
                 toast.success("Profile saved successfully!");
+                const cleaned = { ...profile, password: "", confirmPassword: "" };
+                setProfile(cleaned);
+                setOriginalProfile(cleaned);
+                setIsEditingProfile(false);
                 // Update localStorage
                 const updated = { ...loggedInUser, username: profile.username, name: profile.fullName };
                 localStorage.setItem("user", JSON.stringify(updated));
@@ -132,9 +149,9 @@ function MyProfile() {
     };
 
     const openEditAddressForm = (addr) => {
-        const savedPhone = String(addr.phone || "");
+        const savedPhone = String(addr.phone || "").replace(/^undefined/i, "");
         const savedCountry = COUNTRY_OPTIONS.find(country =>
-            addr.countryCode === country.code || addr.countryCode === country.dialCode || addr.country === country.name || savedPhone.startsWith(country.dialCode)
+            addr.countryCode === country.code || addr.countryCode === country.dialCode || addr.country === country.name || (country.dialCode && savedPhone.startsWith(country.dialCode))
         ) || COUNTRY_OPTIONS[0];
         const phone = savedPhone.startsWith(savedCountry.dialCode)
             ? savedPhone.slice(savedCountry.dialCode.length)
@@ -190,7 +207,7 @@ function MyProfile() {
             countryCode: country.code,
             state: selectedState?.name || "",
             stateCode: selectedState?.isoCode || "",
-            phone: `${country.dialCode}${addressForm.phone}`,
+            phone: `${getDialCode(addressForm.country)}${addressForm.phone}`,
             userId: loggedInUser.userId,
             addressId: editingAddress ? editingAddress.addressId : null
         };
@@ -214,11 +231,7 @@ function MyProfile() {
     };
 
     if (loading) {
-        return (
-            <div className="d-flex justify-content-center align-items-center" style={{ height: "100vh" }}>
-                <div className="spinner-border text-purple" role="status"></div>
-            </div>
-        );
+        return <MysticalLoader fullPage text="Loading your profile..." />;
     }
 
     return (
@@ -268,15 +281,39 @@ function MyProfile() {
 
                         {/* ---- Edit Details Card ---- */}
                         <div className="profile-details-card">
-                            <h5 className="profile-section-title">
-                                <i className="bi bi-person-circle me-2"></i>Personal Details
-                            </h5>
+                            <div className="d-flex justify-content-between align-items-center mb-3">
+                                <h5 className="profile-section-title mb-0">
+                                    <i className="bi bi-person-circle me-2"></i>Personal Details
+                                </h5>
+                                {!isEditingProfile ? (
+                                    <button
+                                        type="button"
+                                        className="btn profile-edit-btn"
+                                        onClick={() => setIsEditingProfile(true)}
+                                    >
+                                        <i className="bi bi-pencil-square me-1"></i>Edit
+                                    </button>
+                                ) : (
+                                    <button
+                                        type="button"
+                                        className="btn profile-cancel-btn btn-sm"
+                                        onClick={() => {
+                                            if (originalProfile) setProfile(originalProfile);
+                                            setIsEditingProfile(false);
+                                        }}
+                                    >
+                                        <i className="bi bi-x-lg me-1"></i>Cancel
+                                    </button>
+                                )}
+                            </div>
                             <div className="row g-3">
                                 <div className="col-md-6">
                                     <label className="form-label">Username</label>
                                     <input
                                         className="form-control"
                                         value={profile.username}
+                                        disabled={!isEditingProfile}
+                                        readOnly={!isEditingProfile}
                                         onChange={e => setProfile(prev => ({ ...prev, username: e.target.value }))}
                                         placeholder="Username"
                                     />
@@ -286,6 +323,8 @@ function MyProfile() {
                                     <input
                                         className="form-control"
                                         value={profile.fullName}
+                                        disabled={!isEditingProfile}
+                                        readOnly={!isEditingProfile}
                                         onChange={e => setProfile(prev => ({ ...prev, fullName: e.target.value }))}
                                         placeholder="Full name"
                                     />
@@ -302,27 +341,43 @@ function MyProfile() {
                                     />
                                     <small className="profile-field-hint"><i className="bi bi-lock-fill me-1"></i>Email is fixed for this account</small>
                                 </div>
-                                <div className="col-md-6">
-                                    <label className="form-label">New Password <small className="text-muted">(leave blank to keep current)</small></label>
-                                    <input
-                                        type="password"
-                                        className="form-control"
-                                        value={profile.password}
-                                        onChange={e => setProfile(prev => ({ ...prev, password: e.target.value }))}
-                                        placeholder="Enter new password"
-                                    />
-                                </div>
+                                {isEditingProfile && (
+                                    <>
+                                        <div className="col-md-6">
+                                            <label className="form-label">New Password <small className="text-muted">(leave blank to keep current)</small></label>
+                                            <input
+                                                type="password"
+                                                className="form-control"
+                                                value={profile.password}
+                                                onChange={e => setProfile(prev => ({ ...prev, password: e.target.value }))}
+                                                placeholder="Enter new password"
+                                            />
+                                        </div>
+                                        <div className="col-md-6">
+                                            <label className="form-label">Confirm New Password</label>
+                                            <input
+                                                type="password"
+                                                className="form-control"
+                                                value={profile.confirmPassword}
+                                                onChange={e => setProfile(prev => ({ ...prev, confirmPassword: e.target.value }))}
+                                                placeholder="Confirm new password"
+                                            />
+                                        </div>
+                                    </>
+                                )}
                             </div>
-                            <button
-                                className="btn profile-save-btn mt-3"
-                                onClick={saveProfile}
-                                disabled={saving}
-                            >
-                                {saving
-                                    ? <><span className="spinner-border spinner-border-sm me-2"></span>Saving...</>
-                                    : <><i className="bi bi-check-lg me-2"></i>Save Changes</>
-                                }
-                            </button>
+                            {isEditingProfile && (
+                                <button
+                                    className="btn profile-save-btn mt-3"
+                                    onClick={saveProfile}
+                                    disabled={saving}
+                                >
+                                    {saving
+                                        ? <><span className="spinner-border spinner-border-sm me-2"></span>Saving...</>
+                                        : <><i className="bi bi-check-lg me-2"></i>Save Changes</>
+                                    }
+                                </button>
+                            )}
                         </div>
 
                         {/* ---- Addresses Card ---- */}
@@ -467,7 +522,7 @@ function MyProfile() {
                                             </div>
                                         </div>
                                         <div className="address-text mt-2">
-                                            {addr.phone && <div><i className="bi bi-telephone me-1"></i>{addr.phone}</div>}
+                                            {addr.phone && <div><i className="bi bi-telephone me-1"></i>{String(addr.phone).replace(/^undefined/i, "")}</div>}
                                             <div>{addr.houseNo}, {addr.street}</div>
                                             <div>{addr.city}, {addr.state} - {addr.pincode}</div>
                                         </div>

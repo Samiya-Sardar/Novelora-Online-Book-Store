@@ -1,0 +1,124 @@
+.mystical-loader-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 20px;
+  gap: 16px;
+}
+
+.mystical-loader-wrapper.full-page {
+  min-height: 75vh;
+  width: 100%;
+  background: var(--bg-main);
+}
+
+.mystical-wisp-stage {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wisp-halo {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(242, 181, 58, 0.28) 0%,
+    rgba(242, 181, 58, 0.08) 50%,
+    transparent 74%
+  );
+  animation: wispPulse 2.4s ease-in-out infinite;
+}
+
+.wisp-svg {
+  width: 108px;
+  height: 108px;
+  overflow: visible;
+}
+
+.wisp-ribbon-1 {
+  transform-origin: 60px 60px;
+  animation: wispOrbitClockwise 2s linear infinite;
+}
+
+.wisp-ribbon-2 {
+  transform-origin: 60px 60px;
+  animation: wispOrbitCounter 2.9s linear infinite;
+  opacity: 0.85;
+}
+
+.wisp-spark {
+  transform-origin: 60px 60px;
+  animation: wispSparkle 1.8s ease-in-out infinite alternate;
+}
+
+.wisp-spark.spark-2 {
+  animation-delay: 0.45s;
+}
+
+.wisp-spark.spark-3 {
+  animation-delay: 0.9s;
+}
+
+.wisp-core-orb {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: wispFloat 2.2s ease-in-out infinite;
+}
+
+.wisp-diamond {
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(135deg, #fff5cc, #f2b53a 60%, #d49b2a);
+  transform: rotate(45deg);
+  border-radius: 2px;
+  box-shadow: 0 0 14px rgba(242, 181, 58, 0.9), 0 0 28px rgba(242, 181, 58, 0.45);
+}
+
+.mystical-loader-text {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  color: var(--accent-gold) !important;
+  animation: wispTextShimmer 2s ease-in-out infinite;
+}
+
+@keyframes wispOrbitClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wispOrbitCounter {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes wispPulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.55; }
+  50% { transform: scale(1.16); opacity: 1; }
+}
+
+@keyframes wispFloat {
+  0%, 100% { transform: translateY(0) scale(0.94); }
+  50% { transform: translateY(-4px) scale(1.08); }
+}
+
+@keyframes wispSparkle {
+  0% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+
+@keyframes wispTextShimmer {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}

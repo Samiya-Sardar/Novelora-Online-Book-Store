@@ -3,7 +3,14 @@ import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 
 function Footer() {
-    const [newsletterEmail, setNewsletterEmail] = useState("");
+    const [newsletterEmail, setNewsletterEmail] = useState(() => {
+        try {
+            const user = JSON.parse(localStorage.getItem("user") || "{}");
+            return user?.email || "";
+        } catch {
+            return "";
+        }
+    });
 
     const handleSubscribe = (e) => {
         e.preventDefault();
@@ -12,7 +19,6 @@ function Footer() {
             return;
         }
         toast.success("Subscribed to Novelora updates!");
-        setNewsletterEmail("");
     };
 
     return (

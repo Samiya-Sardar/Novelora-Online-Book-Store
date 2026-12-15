@@ -4,6 +4,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import Sidebar from "../Components/SideBar";
 import SearchBar from "../Components/SearchBar";
+import MysticalLoader from "../Components/MysticalLoader";
 import "../assets/Css/ManageOrders.css";
 
 const ORDER_STATUS = [
@@ -54,7 +55,7 @@ function ManageOrders() {
                         <span className="orders-total"><i className="bi bi-box-seam me-2"></i>{orders.length} orders</span>
                     </div>
                     <div className="orders-table-card">
-                        {loading ? <div className="orders-loading"><span className="spinner-border spinner-border-sm me-2"></span>Loading orders...</div> : (
+                        {loading ? <MysticalLoader text="Loading orders..." /> : (
                             <div className="table-responsive">
                                 <table className="table align-middle">
                                     <thead><tr><th>Order</th><th>Customer</th><th>Amount</th><th>Payment</th><th>Placed</th><th>Status</th></tr></thead>

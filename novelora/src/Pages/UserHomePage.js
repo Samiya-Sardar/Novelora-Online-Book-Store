@@ -22,9 +22,11 @@ function UserHomePage (){
         const navigate=useNavigate();
     const sliderRef = useRef(null);
     const [books,setBooks]=useState([]);
-    const [wishlistBookIds, setWishlistBookIds] = useState([]);
+    const [wishlistItems, setWishlistItems] = useState([]);
+    const wishlistBookIds = wishlistItems.map((item) => Number(item.bookId));
     const [activeSlide, setActiveSlide] = useState(0);
     const [isHeroPaused, setIsHeroPaused] = useState(false);
+    const heroTouchStartX = useRef(null);
 
     const heroSlides = [
         {
@@ -72,7 +74,7 @@ function UserHomePage (){
             const loggedInUser = JSON.parse(localStorage.getItem("user"));
             if (!loggedInUser || !loggedInUser.userId) return;
             const response = await axios.get(`${API_BASE_URL}/wishlist/${loggedInUser.userId}`);
-            setWishlistBookIds((response.data || []).map((item) => item.bookId));
+            setWishlistItems(response.data || []);
         } catch (error) {
             console.log(error);
         }
@@ -112,26 +114,32 @@ const addToCart = async (bookId) => {
     }
 };
 
-const addToWishlist = async (bookId) => {
+const toggleWishlist = async (bookId) => {
     try {
         const loggedInUser = JSON.parse(localStorage.getItem("user"));
         if (!loggedInUser || !loggedInUser.userId) {
-            toast.warning("Please login to add to wishlist");
+            toast.warning("Please login to manage your wishlist");
             navigate("/login");
             return;
         }
 
-        const response = await axios.post(`${API_BASE_URL}/wishlist/add`, {
-            userId: loggedInUser.userId,
-            bookId: bookId
-        });
-
-        setWishlistBookIds((prev) => (prev.includes(bookId) ? prev : [...prev, bookId]));
-        toast.success(response.data?.message || "Book added to your wishlist");
+        const existing = wishlistItems.find((item) => Number(item.bookId) === Number(bookId));
+        if (existing) {
+            await axios.post(`${API_BASE_URL}/wishlist/remove/${existing.wishlistId}`);
+            setWishlistItems((prev) => prev.filter((item) => Number(item.bookId) !== Number(bookId)));
+            toast.success("Book removed from your wishlist");
+        } else {
+            const response = await axios.post(`${API_BASE_URL}/wishlist/add`, {
+                userId: loggedInUser.userId,
+                bookId: bookId
+            });
+            await getWishlistIds();
+            toast.success(response.data?.message || "Book added to your wishlist");
+        }
     }
     catch (error) {
         console.log(error);
-        toast.error("Unable to add book to wishlist");
+        toast.error("Unable to update wishlist");
     }
 };
 
@@ -174,6 +182,22 @@ const addToWishlist = async (bookId) => {
         className="novelora-hero-carousel"
         onMouseEnter={() => setIsHeroPaused(true)}
         onMouseLeave={() => setIsHeroPaused(false)}
+        onTouchStart={(e) => {
+            heroTouchStartX.current = e.touches[0].clientX;
+            setIsHeroPaused(true);
+        }}
+        onTouchEnd={(e) => {
+            if (heroTouchStartX.current !== null) {
+                const deltaX = e.changedTouches[0].clientX - heroTouchStartX.current;
+                if (deltaX > 45) {
+                    setActiveSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+                } else if (deltaX < -45) {
+                    setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+                }
+            }
+            heroTouchStartX.current = null;
+            setIsHeroPaused(false);
+        }}
     >
 
         <div className="novelora-hero-indicators">
@@ -254,54 +278,29 @@ const addToWishlist = async (bookId) => {
 
 <div className="container-fluid mt-4">
     <div className="row g-3">
-        <div className="col-lg col-md-3 col-6">
-            <div className="category-card">
-                <i className="bi bi-book"></i>
-                <p>Fiction</p>
+        {[
+            { name: "Fiction", icon: "bi-book" },
+            { name: "Non-Fiction", icon: "bi-journal-text" },
+            { name: "Mystery", icon: "bi-search" },
+            { name: "Fantasy", icon: "bi-stars" },
+            { name: "Romance", icon: "bi-heart" },
+            { name: "Children's", icon: "bi-person-arms-up" },
+            { name: "Self Help", icon: "bi-flower1" },
+            { name: "Thriller", icon: "bi-emoji-astonished-fill" }
+        ].map((cat) => (
+            <div className="col-lg col-md-3 col-6" key={cat.name}>
+                <div
+                    className="category-card"
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => navigate(`/bookcatalog?category=${encodeURIComponent(cat.name)}`)}
+                    onKeyDown={(e) => e.key === "Enter" && navigate(`/bookcatalog?category=${encodeURIComponent(cat.name)}`)}
+                >
+                    <i className={`bi ${cat.icon}`}></i>
+                    <p>{cat.name}</p>
+                </div>
             </div>
-        </div>
-        <div className="col-lg col-md-3 col-6">
-            <div className="category-card">
-                <i className="bi bi-journal-text"></i>
-                <p>Non-Fiction</p>
-            </div>
-        </div>
-        <div className="col-lg col-md-3 col-6">
-            <div className="category-card">
-                <i className="bi bi-search"></i>
-                <p>Mystery</p>
-            </div>
-        </div>
-        <div className="col-lg col-md-3 col-6">
-            <div className="category-card">
-                <i className="bi bi-stars"></i>
-                <p>Fantasy</p>
-            </div>
-        </div>
-        <div className="col-lg col-md-3 col-6">
-            <div className="category-card">
-                <i className="bi bi-heart"></i>
-                <p>Romance</p>
-            </div>
-        </div>
-        <div className="col-lg col-md-3 col-6">
-            <div className="category-card">
-                <i className="bi bi-person-arms-up"></i>
-                <p>Children's</p>
-            </div>
-        </div>
-        <div className="col-lg col-md-3 col-6">
-            <div className="category-card">
-                <i className="bi bi-flower1"></i>
-                <p>Self Help</p>
-            </div>
-        </div>
-        <div className="col-lg col-md-3 col-6">
-            <div className="category-card">
-                <i className="bi bi-emoji-astonished-fill"></i>
-                <p>Thriller</p>
-            </div>
-        </div>
+        ))}
     </div>
 
 </div>
@@ -328,7 +327,7 @@ className="book-card"
 key={book.bookId}
 >
 
-<div className="book-img">
+<div className="book-img" onClick={() => navigate(`/book/${book.bookId}`)}>
 
 <img
 src={book.imageUrl}
@@ -336,11 +335,14 @@ alt={book.title}
 />
 
 <button
-    className={`wishlist ${wishlistBookIds.includes(book.bookId) ? "wishlisted" : ""}`}
-    onClick={() => addToWishlist(book.bookId)}
-    title={wishlistBookIds.includes(book.bookId) ? "Added to Wishlist" : "Add to Wishlist"}
+    className={`wishlist ${wishlistBookIds.includes(Number(book.bookId)) ? "wishlisted" : ""}`}
+    onClick={(e) => {
+        e.stopPropagation();
+        toggleWishlist(book.bookId);
+    }}
+    title={wishlistBookIds.includes(Number(book.bookId)) ? "Remove from Wishlist" : "Add to Wishlist"}
 >
-<i className={`bi ${wishlistBookIds.includes(book.bookId) ? "bi-heart-fill" : "bi-heart"}`}></i>
+<i className={`bi ${wishlistBookIds.includes(Number(book.bookId)) ? "bi-heart-fill" : "bi-heart"}`}></i>
 </button>
 
 </div>

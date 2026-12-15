@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import UserSideBar from "../Components/UserSideBar";
 import SearchBar from "../Components/SearchBar";
 import Footer from "../Components/Footer";
+import MysticalLoader from "../Components/MysticalLoader";
 import "../assets/Css/OrderDetails.css";
 
 const JOURNEY_STEPS = [
@@ -152,9 +153,8 @@ function OrderDetails() {
                     </div>
 
                     {loading ? (
-                        <div className="order-details-card text-center py-5">
-                            <div className="spinner-border" role="status"></div>
-                            <p className="mt-3 mb-0">Loading order journey...</p>
+                        <div className="order-details-card text-center py-4">
+                            <MysticalLoader text="Tracing your order journey..." />
                         </div>
                     ) : !mainOrder ? (
                         <div className="order-details-card text-center py-5">

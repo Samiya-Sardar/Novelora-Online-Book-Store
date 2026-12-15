@@ -2,6 +2,7 @@ import UserSideBar from "../Components/UserSideBar";
 import { API_BASE_URL } from "../config/api";
 import SearchBar from "../Components/SearchBar";
 import Footer from "../Components/Footer";
+import MysticalLoader from "../Components/MysticalLoader";
 import "../assets/Css/MyOrders.css";
 import axios from "axios";
 import { useEffect, useState } from "react";
@@ -46,11 +47,7 @@ function MyOrders() {
     }, []);
 
     if (loading) {
-        return (
-            <h3 className="text-center mt-5">
-                Loading Orders...
-            </h3>
-        );
+        return <MysticalLoader fullPage text="Loading your orders..." />;
     }
 
     const groupedOrders = Object.values(

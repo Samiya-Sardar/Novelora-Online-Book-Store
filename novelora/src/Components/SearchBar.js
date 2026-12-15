@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { API_BASE_URL } from "../config/api";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import axios from "axios";
+import noveloraLogo from "../assets/Images/novelora-logo.jpg";
 
 function SearchBar({ search, setSearch }) {
     const navigate = useNavigate();
@@ -117,7 +118,7 @@ function SearchBar({ search, setSearch }) {
                         to={isUser ? "/user" : "/admin"}
                         className="navbar-brand-inline"
                     >
-                        <i className="bi bi-book-half"></i>
+                        <img src={noveloraLogo} alt="Novelora" className="navbar-logo-img" />
                         <span>NOVELORA</span>
                     </Link>
 

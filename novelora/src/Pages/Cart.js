@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { consumeMovedFromWishlist } from "../utils/wishlistHelper";
 
 function Cart() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(true);
@@ -38,15 +39,25 @@ function Cart() {
 
 };
 
-const removeFromCart = async (cartId) => {
+const removeFromCart = async (item) => {
 
     try {
+        const loggedInUser = JSON.parse(localStorage.getItem("user") || "{}");
 
         await axios.post(
-            `${API_BASE_URL}/cart/remove/${cartId}`
+            `${API_BASE_URL}/cart/remove/${item.cartId}`
         );
 
-        toast.success("Book removed from cart");
+        const wasWishlisted = consumeMovedFromWishlist(loggedInUser.userId, item.bookId);
+        if (wasWishlisted && loggedInUser?.userId) {
+            await axios.post(`${API_BASE_URL}/wishlist/add`, {
+                userId: loggedInUser.userId,
+                bookId: item.bookId
+            });
+            toast.success("Removed from cart and returned to your wishlist!");
+        } else {
+            toast.success("Book removed from cart");
+        }
 
         getCart();
 
@@ -199,7 +210,7 @@ useEffect(() => {
                     <i className="bi bi-heart"></i>
                 </button>
 
-                <button className="remove-btn"  onClick={() => removeFromCart(item.cartId)}>
+                <button className="remove-btn"  onClick={() => removeFromCart(item)}>
                     <i className="bi bi-trash"></i>
                 </button>
 

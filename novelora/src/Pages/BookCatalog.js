@@ -10,7 +10,8 @@ import { toast } from "react-toastify";
 
 function BookCatalog() {
     const [books, setBooks] = useState([]);
-    const [wishlistBookIds, setWishlistBookIds] = useState([]);
+    const [wishlistItems, setWishlistItems] = useState([]);
+    const wishlistBookIds = wishlistItems.map((item) => Number(item.bookId));
     const [search,setSearch]=useState("");
     const [categories,setCategories]=useState([]);
     const [selectedCategory, setSelectedCategory] = useState("");
@@ -91,26 +92,43 @@ const addToCart = async (bookId) => {
     }
 };
 
-const addToWishlist = async (bookId) => {
+const loadWishlist = async () => {
+    try {
+        const loggedInUser = JSON.parse(localStorage.getItem("user"));
+        if (!loggedInUser || !loggedInUser.userId) return;
+        const res = await axios.get(`${API_BASE_URL}/wishlist/${loggedInUser.userId}`);
+        setWishlistItems(res.data || []);
+    } catch (err) {
+        console.log(err);
+    }
+};
+
+const toggleWishlist = async (bookId) => {
     try {
         const loggedInUser = JSON.parse(localStorage.getItem("user"));
         if (!loggedInUser || !loggedInUser.userId) {
-            toast.warning("Please login to add to wishlist");
+            toast.warning("Please login to manage your wishlist");
             navigate("/login");
             return;
         }
 
-        const response = await axios.post(`${API_BASE_URL}/wishlist/add`, {
-            userId: loggedInUser.userId,
-            bookId: bookId
-        });
-
-        setWishlistBookIds((prev) => (prev.includes(bookId) ? prev : [...prev, bookId]));
-        toast.success(response.data?.message || "Book added to your wishlist");
+        const existing = wishlistItems.find((item) => Number(item.bookId) === Number(bookId));
+        if (existing) {
+            await axios.post(`${API_BASE_URL}/wishlist/remove/${existing.wishlistId}`);
+            setWishlistItems((prev) => prev.filter((item) => Number(item.bookId) !== Number(bookId)));
+            toast.success("Book removed from your wishlist");
+        } else {
+            const response = await axios.post(`${API_BASE_URL}/wishlist/add`, {
+                userId: loggedInUser.userId,
+                bookId: bookId
+            });
+            await loadWishlist();
+            toast.success(response.data?.message || "Book added to your wishlist");
+        }
     }
     catch (error) {
         console.log(error);
-        toast.error("Unable to add book to wishlist");
+        toast.error("Unable to update wishlist");
     }
 };
 
@@ -148,12 +166,7 @@ useEffect(()=>{
         })
         .catch(() => { /* keep default bookTypes fallback */ });
 
-    const loggedInUser = JSON.parse(localStorage.getItem("user"));
-    if (loggedInUser && loggedInUser.userId) {
-        axios.get(`${API_BASE_URL}/wishlist/${loggedInUser.userId}`)
-            .then((res) => setWishlistBookIds((res.data || []).map((item) => item.bookId)))
-            .catch((err) => console.log(err));
-    }
+    loadWishlist();
 
     // Pre-fill search from URL query param e.g. /bookcatalog?search=harry
     const params = new URLSearchParams(location.search);
@@ -161,6 +174,21 @@ useEffect(()=>{
     if (q) setSearch(q);
 
 },[location.search]);
+
+useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const catParam = params.get("category");
+    if (!catParam || categories.length === 0) return;
+
+    const normalized = catParam.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+    const match = categories.find((c) => {
+        const cNorm = String(c.categoryName || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+        return cNorm === normalized || cNorm.includes(normalized) || normalized.includes(cNorm);
+    });
+    if (match) {
+        setSelectedCategory(String(match.categoryId));
+    }
+}, [location.search, categories]);
 
     return (
 
@@ -288,13 +316,13 @@ useEffect(()=>{
 filteredBooks.map((book)=>(
 
 <div
-className="col-lg-3 col-md-6"
+className="col-lg-3 col-md-4 col-6"
 key={book.bookId}
 >
 
 <div className="catalog-book-card">
 
-<div className="catalog-book-image">
+<div className="catalog-book-image" onClick={() => navigate(`/book/${book.bookId}`)}>
 
 <img
 src={book.imageUrl}
@@ -302,11 +330,14 @@ alt={book.title}
 />
 
 <button
-    className={`wishlist-button ${wishlistBookIds.includes(book.bookId) ? "wishlisted" : ""}`}
-    onClick={() => addToWishlist(book.bookId)}
-    title={wishlistBookIds.includes(book.bookId) ? "Added to Wishlist" : "Add to Wishlist"}
+    className={`wishlist-button ${wishlistBookIds.includes(Number(book.bookId)) ? "wishlisted" : ""}`}
+    onClick={(e) => {
+        e.stopPropagation();
+        toggleWishlist(book.bookId);
+    }}
+    title={wishlistBookIds.includes(Number(book.bookId)) ? "Remove from Wishlist" : "Add to Wishlist"}
 >
-<i className={`bi ${wishlistBookIds.includes(book.bookId) ? "bi-heart-fill" : "bi-heart"}`}></i>
+<i className={`bi ${wishlistBookIds.includes(Number(book.bookId)) ? "bi-heart-fill" : "bi-heart"}`}></i>
 </button>
 
 </div>

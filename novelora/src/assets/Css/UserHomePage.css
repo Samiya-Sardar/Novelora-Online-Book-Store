@@ -112,6 +112,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 24px;
+  touch-action: pan-y;
 }
 
 .user-home-page .novelora-hero-track {
@@ -267,6 +268,8 @@
   gap: 22px;
   overflow-x: auto;
   scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 10px;
   scrollbar-width: none;
 }
@@ -336,12 +339,17 @@
   position: relative;
   overflow: hidden;
   background: var(--bg-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  cursor: pointer;
 }
 
 .user-home-page .book-img img {
   width: 100%;
-  height: 280px;
-  object-fit: cover;
+  height: 270px;
+  object-fit: contain;
   transition: transform 0.45s ease;
 }
 
@@ -630,11 +638,53 @@
     font-size: 0.8rem;
   }
   .user-home-page .book-card {
-    flex: 0 0 88%;
-    min-width: 210px;
+    flex: 0 0 47%;
+    min-width: 155px;
+    scroll-snap-align: start;
+    border-radius: 14px;
+  }
+  .user-home-page .book-img {
+    aspect-ratio: 1 / 1;
+    padding: 8px;
   }
   .user-home-page .book-img img {
-    height: 220px;
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+  }
+  .user-home-page .book-body {
+    padding: 10px;
+  }
+  .user-home-page .book-body h6 {
+    font-size: 0.85rem;
+    min-height: 34px;
+    margin-bottom: 2px;
+  }
+  .user-home-page .book-body small {
+    font-size: 0.72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .user-home-page .price-row {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  .user-home-page .price-row span {
+    font-size: 0.98rem;
+  }
+  .user-home-page .price-row button {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+  }
+  .user-home-page .wishlist {
+    width: 30px;
+    height: 30px;
+    top: 8px;
+    right: 8px;
+    font-size: 0.82rem;
   }
   .user-home-page .features-section {
     margin-top: 40px;

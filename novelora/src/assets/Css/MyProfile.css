@@ -36,5 +36,7 @@
 .address-empty { padding: 28px; border-radius: 14px; text-align: center; color: var(--text-secondary); background: var(--bg-input); }
 .address-form-card { margin-top: 18px; padding: 20px; border-radius: 16px; background: var(--bg-input); border: 1px solid var(--border-subtle); }
 .address-form-card h6 { color: var(--text-primary); font-weight: 700; }
+.profile-edit-btn { border: 1px solid var(--gold-border); border-radius: 10px; padding: 7px 14px; color: var(--accent-gold); background: var(--gold-soft); font-weight: 600; font-size: .85rem; transition: all .2s ease; }
+.profile-edit-btn:hover { background: var(--accent-gold); color: var(--indigo); }
 @media (max-width: 640px) { .profile-avatar-card { padding: 24px; flex-direction: column; text-align: center; } .profile-identity { align-items: center; } }
 @media (max-width: 640px) { .profile-container { width: calc(100% - 28px); padding: 20px 0 40px; } .profile-details-card, .profile-addresses-card { padding: 20px; } .address-list { grid-template-columns: 1fr; } }

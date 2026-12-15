@@ -149,13 +149,16 @@ const placeOrder = async () => {
 
 };
 
+const RAZORPAY_ORDER_URL =
+    process.env.REACT_APP_RAZORPAY_ORDER_URL || `${API_BASE_URL}/createRazorpayOrder`;
+
 const openRazorpay = async () => {
 
     try {
 
         const response = await axios.post(
 
-            `${API_BASE_URL}/createRazorpayOrder`,
+            RAZORPAY_ORDER_URL,
 
             {
                 amount: total

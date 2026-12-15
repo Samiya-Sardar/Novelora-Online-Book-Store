@@ -6,13 +6,15 @@ import { useEffect, useState } from "react";
 import SearchBar from '../Components/SearchBar';
 import UserSideBar from '../Components/UserSideBar';
 import Footer from '../Components/Footer';
+import MysticalLoader from '../Components/MysticalLoader';
 import { toast } from 'react-toastify';
 
 function BookDetails (){
     const [isSidebarOpen, setIsSidebarOpen] = useState(true);
     const navigate=useNavigate();
     const [similarBooks,setSimilarBooks]=useState([]);
-    const [isWishlisted, setIsWishlisted] = useState(false);
+    const [wishlistItem, setWishlistItem] = useState(null);
+    const isWishlisted = Boolean(wishlistItem);
     const [showSimilar, setShowSimilar] = useState(false);
     const toggleSidebar = () => {
     
@@ -64,18 +66,24 @@ const filteredSimilarBooks = similarBooks
     )
     .slice(0, 4);
 
+    const loadWishlistStatus = async () => {
+        try {
+            const loggedInUser = JSON.parse(localStorage.getItem("user"));
+            if (loggedInUser && loggedInUser.userId) {
+                const res = await axios.get(`${API_BASE_URL}/wishlist/${loggedInUser.userId}`);
+                const found = (res.data || []).find((item) => Number(item.bookId) === Number(id));
+                setWishlistItem(found || null);
+            }
+        } catch (err) {
+            console.log(err);
+        }
+    };
+
     useEffect(()=> {
         getBook();
         getAllBooks();
-        const loggedInUser = JSON.parse(localStorage.getItem("user"));
-        if (loggedInUser && loggedInUser.userId) {
-            axios.get(`${API_BASE_URL}/wishlist/${loggedInUser.userId}`)
-                .then((res) => {
-                    const found = (res.data || []).some((item) => Number(item.bookId) === Number(id));
-                    setIsWishlisted(found);
-                })
-                .catch((err) => console.log(err));
-        }
+        loadWishlistStatus();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     },[id])
 
     const addToCart = async () => {
@@ -103,35 +111,40 @@ const filteredSimilarBooks = similarBooks
         }
     };
 
-    const addToWishlist = async () => {
+    const toggleWishlist = async () => {
         try {
             const loggedInUser = JSON.parse(localStorage.getItem("user"));
             if (!loggedInUser || !loggedInUser.userId) {
-                toast.warning("Please login to add to wishlist");
+                toast.warning("Please login to manage your wishlist");
                 navigate("/login");
                 return;
             }
 
-            const response = await axios.post(`${API_BASE_URL}/wishlist/add`, {
-                userId: loggedInUser.userId,
-                bookId: book.bookId
-            });
-
-            setIsWishlisted(true);
-            toast.success(response.data?.message || "Book added to your wishlist");
+            if (wishlistItem) {
+                await axios.post(`${API_BASE_URL}/wishlist/remove/${wishlistItem.wishlistId}`);
+                setWishlistItem(null);
+                toast.success("Book removed from your wishlist");
+            } else {
+                const response = await axios.post(`${API_BASE_URL}/wishlist/add`, {
+                    userId: loggedInUser.userId,
+                    bookId: book.bookId
+                });
+                await loadWishlistStatus();
+                toast.success(response.data?.message || "Book added to your wishlist");
+            }
         }
         catch (error) {
             console.log(error);
-            toast.error("Unable to add book to wishlist");
+            toast.error("Unable to update wishlist");
         }
     };
     
 
     if(!book){
 
-    return <h3 className="text-center mt-5">Loading...</h3>;
+        return <MysticalLoader fullPage text="Unfurling book details..." />;
 
-        }
+    }
     
     return(
 
@@ -215,7 +228,7 @@ Add to Cart
 
 </button>
 
-<button className={`btn wishlist-btn w-100 mt-3 ${isWishlisted ? "wishlisted" : ""}`} onClick={addToWishlist}>
+<button className={`btn wishlist-btn w-100 mt-3 ${isWishlisted ? "wishlisted" : ""}`} onClick={toggleWishlist}>
 
 <i className={`bi ${isWishlisted ? "bi-heart-fill" : "bi-heart"}`}></i>
 
@@ -405,6 +418,8 @@ Nominee for Readers' Favorite Romance (2024)
                     <img
                         src={item.imageUrl}
                         alt={item.title}
+                        style={{ cursor: "pointer" }}
+                        onClick={() => navigate(`/book/${item.bookId}`)}
                     />
 
                     <h5>

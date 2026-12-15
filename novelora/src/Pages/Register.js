@@ -4,6 +4,7 @@ import axios from "axios";
 import { useState, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
+import { toast } from "react-toastify";
 
 
 function Register() {
@@ -26,18 +27,32 @@ function Register() {
         emailId:"",
         password:""
     });
+    const [confirmPassword, setConfirmPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
     const registerUser = async (e) =>{
         e.preventDefault();
+        if (user.password !== confirmPassword) {
+            toast.error("Password and Confirm Password must match exactly");
+            return;
+        }
         try{
             const response=await axios.post(`${API_BASE_URL}/register`,user);
-            alert(response.data);
-            if (response.data==="Registration Successfull!!"){
-            navigate("/login");
+            const msg = typeof response.data === "string" ? response.data : (response.data?.message || "");
+            const isSuccess = msg.toLowerCase().includes("success");
+            if (isSuccess) {
+                toast.success(msg || "Registration successful! Redirecting to login...");
+                setTimeout(() => {
+                    navigate("/login");
+                }, 900);
+            } else {
+                toast.error(msg || "Registration failed!");
             }
-            
         }
         catch(error){
-            alert("Registration Failed!");
+            const errMsg = error.response?.data?.message || (typeof error.response?.data === "string" ? error.response.data : null) || "Registration Failed!";
+            toast.error(errMsg);
             console.log(error);
         }
     }
@@ -137,7 +152,7 @@ function Register() {
 
                         </div>
 
-                        <div className="mb-4">
+                        <div className="mb-3">
 
                             <label className="form-label">Password</label>
 
@@ -147,16 +162,53 @@ function Register() {
                                     <i className="bi bi-lock"></i>
                                 </span>
 
-                                <input type="password"
+                                <input type={showPassword ? "text" : "password"}
                                     className="form-control"
                                     placeholder="Create a password"
                                     required 
                                     value={user.password}
                                     onChange={(e)=> setUser({...user,password:e.target.value})}/>
 
+                                <button
+                                    type="button"
+                                    className="input-group-text"
+                                    onClick={() => setShowPassword((prev) => !prev)}
+                                    aria-label={showPassword ? "Hide password" : "Show password"}
+                                    style={{ cursor: "pointer" }}
+                                >
+                                    <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div className="mb-4">
+
+                            <label className="form-label">Confirm Password</label>
+
+                            <div className="input-group">
+
                                 <span className="input-group-text">
-                                    <i className="bi bi-eye"></i>
+                                    <i className="bi bi-shield-lock"></i>
                                 </span>
+
+                                <input type={showConfirmPassword ? "text" : "password"}
+                                    className="form-control"
+                                    placeholder="Confirm your password"
+                                    required 
+                                    value={confirmPassword}
+                                    onChange={(e)=> setConfirmPassword(e.target.value)}/>
+
+                                <button
+                                    type="button"
+                                    className="input-group-text"
+                                    onClick={() => setShowConfirmPassword((prev) => !prev)}
+                                    aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                                    style={{ cursor: "pointer" }}
+                                >
+                                    <i className={`bi ${showConfirmPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
+                                </button>
 
                             </div>
 

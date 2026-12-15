@@ -327,6 +327,12 @@ body, button, input, select, textarea {
 
 .sidebar-menu li a i {
   font-size: 1.05rem;
+  min-width: 0 !important;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   color: var(--accent-celadon) !important;
   transition: transform 0.28s ease, color 0.28s ease;
 }
@@ -337,7 +343,8 @@ body, button, input, select, textarea {
 
 .sidebar.collapsed .sidebar-menu li a {
   justify-content: center;
-  padding: 8px;
+  gap: 0;
+  padding: 8px 0;
 }
 
 .sidebar.collapsed .sidebar-icon-pill {
@@ -498,7 +505,16 @@ nav.navbar,
   text-decoration: none;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+}
+
+.navbar-logo-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--gold-border);
+  flex-shrink: 0;
 }
 
 .navbar-quick-links {
@@ -1157,11 +1173,12 @@ label.form-label {
   border-color: var(--accent-gold) !important;
 }
 
-/* BookDetails Book Cover Wrapper (remove white background) */
+/* BookDetails Book Cover Wrapper (flat, no card-in-card-in-card nesting) */
 .book-cover {
-  background: var(--bg-input) !important;
-  border: 1px solid var(--border-subtle) !important;
-  border-radius: 16px;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 14px;
+  padding: 0 !important;
 }
 
 /* Cart +/- Quantity Buttons: Celadon -> Gold on hover */
@@ -1523,7 +1540,9 @@ label.form-label {
 .book-details-page .similar-book-card img {
   width: 100%;
   height: 190px !important;
-  object-fit: cover !important;
+  object-fit: contain !important;
+  background: var(--bg-input);
+  padding: 8px;
   border-radius: 12px !important;
   margin-bottom: 10px;
 }

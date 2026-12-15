@@ -6,6 +6,8 @@ import { toast } from "react-toastify";
 import UserSideBar from "../Components/UserSideBar";
 import SearchBar from "../Components/SearchBar";
 import Footer from "../Components/Footer";
+import MysticalLoader from "../Components/MysticalLoader";
+import { markMovedFromWishlist } from "../utils/wishlistHelper";
 import "../assets/Css/Wishlist.css";
 
 function Wishlist() {
@@ -75,6 +77,7 @@ function Wishlist() {
             );
 
             toast.success(cartResponse.data?.message || "Book added to cart!");
+            markMovedFromWishlist(loggedInUser.userId, item.bookId);
 
             // Remove from wishlist after successfully adding to cart
             await axios.post(
@@ -124,9 +127,7 @@ function Wishlist() {
                         </div>
 
                         {loading ? (
-                            <h4 className="text-center mt-5 text-muted">
-                                Loading your wishlist...
-                            </h4>
+                            <MysticalLoader text="Loading your wishlist..." />
                         ) : wishlistItems.length === 0 ? (
                             <div className="wishlist-empty">
                                 <i className="bi bi-heartbreak wishlist-empty-icon"></i>

@@ -66,7 +66,7 @@ const addUser = async () => {
     !newUser.role
 ){
 
-    alert("Please fill all fields.");
+    toast.error("Please fill all fields.");
 
     return;
 
@@ -79,9 +79,8 @@ const addUser = async () => {
             newUser
         );
 
-        alert(response.data);
-
         if (response.data === "New User Added Successfully") {
+            toast.success(response.data);
 
             setShowModal(false);
 
@@ -95,6 +94,8 @@ const addUser = async () => {
                 role: "User"
             });
 
+        } else {
+            toast.error(response.data || "Unable to add user.");
         }
 
     }
@@ -103,7 +104,7 @@ const addUser = async () => {
 
         console.log(error);
 
-        alert("Something went wrong.");
+        toast.error("Something went wrong.");
 
     }
 

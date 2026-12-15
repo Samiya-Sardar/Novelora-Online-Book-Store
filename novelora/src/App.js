@@ -3,6 +3,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 import Protected from "./Components/Protected";
+import ScrollToTop from "./Components/ScrollToTop";
 import Register from "./Pages/Register";
 import Login from "./Pages/Login";
 import UserHomePage from "./Pages/UserHomePage";
@@ -25,6 +26,7 @@ import "./assets/Css/Theme.css";
 function App(){
     return(
 <BrowserRouter>
+<ScrollToTop />
 <Routes>
     <Route path="/" element={<Register />}></Route>
     <Route path="/login" element={<Login />}></Route>
